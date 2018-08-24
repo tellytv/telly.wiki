@@ -1,0 +1,1 @@
+Telly has no install.  All you need to do is download and decompress the release file.
