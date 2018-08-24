@@ -1,5 +1,25 @@
-Telly is an IPTV proxy for use with Plex Media Server.
+## [[Home]] ##
 
-It processes one or more M3U files from an iptv provider and presents to Plex as a hardware network tuner like a SiliconDust HD Homerun.
+## Basics ##
+1. [[Introduction|Basics: Introduction]]
 
-This allows you to use the Plex LiveTV and DVR functions with your IPTV provider.
+## Prerequisites ##
+1. [[Presumptions|Prerequisites: Presumptions]]
+
+## Install ##
+1. [[Dependencies|Install: Dependencies]]
+1. [[Telly|Install: Telly]]
+
+## Running Telly ##
+1. [[Standalone|Running Telly: Standalone]]
+1. [[Docker|Running Telly: Docker]]
+
+## Troubleshooting ##
+- [[FAQ]]
+- [[Logs]]
+
+## Community ##
+- [Discord]((https://discord.gg/bnNC8qX))
+
+## External Links ##
+- [Something about regex](http://google.com)
