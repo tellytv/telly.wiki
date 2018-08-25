@@ -23,6 +23,8 @@
     - [[UNRAID|Docker Walkthrough: UNRAID]]
     - [[NAS|Docker Walkthrough: NAS]]
 - [[Filtering|Running Telly: Filtering]]
+- [[Config File|Running Telly: Config File]]
+- [[Web Interface|Running Telly: Web Interface]]
 
 ## Troubleshooting ##
 - [[FAQ]]
