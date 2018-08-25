@@ -12,13 +12,16 @@
 
 ## Running Telly ##
 - [[Standalone|Running Telly: Standalone]]
-    - [[Mac OS X|SA Walkthrough: Mac OS X]]
-    - [[Linux|SA Walkthrough: Linux]]
-    - [[Windows|SA Walkthrough: Windows]]
+    - [[Mac OS X|Standalone Walkthrough: Mac OS X]]
+    - [[Linux|Standalone Walkthrough: Linux]]
+    - [[Windows|Standalone Walkthrough: Windows]]
+    - [[NAS|Standalone Walkthrough: NAS]]
 - [[Docker|Running Telly: Docker]]
     - [[Mac OS X|Docker Walkthrough: Mac OS X]]
     - [[Linux|Docker Walkthrough: Linux]]
     - [[Windows|Docker Walkthrough: Windows]]
+    - [[UNRAID|Docker Walkthrough: UNRAID]]
+    - [[NAS|Docker Walkthrough: NAS]]
 
 ## Troubleshooting ##
 - [[FAQ]]
