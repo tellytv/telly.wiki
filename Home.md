@@ -22,6 +22,7 @@
     - [[Windows|Docker Walkthrough: Windows]]
     - [[UNRAID|Docker Walkthrough: UNRAID]]
     - [[NAS|Docker Walkthrough: NAS]]
+- [[Filtering|Running Telly: Filtering]]
 
 ## Troubleshooting ##
 - [[FAQ]]
