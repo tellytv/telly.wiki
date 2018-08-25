@@ -10,7 +10,7 @@ https://ffmpeg.org/download.html
 
 2. Docker
 
-If you're planning to use Telly with Docker, you should have a basic understanding of how Docker works, and Docker should be installed an running on your system.
+If you're planning to use Telly with Docker, you should have a basic understanding of how Docker works, and Docker should be installed and running on your system.
 
 https://www.docker.com/get-started
 
