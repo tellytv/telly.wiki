@@ -26,6 +26,9 @@
 - [[Config File|Running Telly: Config File]]
 - [[Web Interface|Running Telly: Web Interface]]
 
+## Plex ##
+- [[Adding Telly to Plex|Adding Telly to Plex]]
+
 ## Troubleshooting ##
 - [[FAQ]]
 - [[Logs]]
