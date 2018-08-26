@@ -26,6 +26,9 @@
 - [[Config File|Running Telly: Config File]]
 - [[Web Interface|Running Telly: Web Interface]]
 
+## Plex ##
+- [[Adding Telly to Plex|Adding Telly to Plex]]
+
 ## Troubleshooting ##
 - [[FAQ]]
 - [[Logs]]
@@ -34,4 +37,4 @@
 - [Discord]((https://discord.gg/bnNC8qX))
 
 ## External Links ##
-- [Something about regex](http://google.com)
+- [[Something about regex|Regular Expressions]]
