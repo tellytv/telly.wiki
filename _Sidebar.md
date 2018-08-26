@@ -34,4 +34,4 @@
 - [Discord]((https://discord.gg/bnNC8qX))
 
 ## External Links ##
-- [Something about regex](http://google.com)
+- [Something about regex|Regular Expressions]
