@@ -87,7 +87,12 @@ http://irislinks.net:83/live/REDACTED/REDACTED/263012.ts
 
 By default, telly is going to run the filter on the "**tvg-name**" field.
 
-The filter is specified as a "regular expression".  Teaching regular expressions is out of scope for this tutorial, but in a nutshell, a regular expression [or **regex**] is a recipe for matching text.  For example, the regex "AFG: TOLO NEWS" matches one channel above; one channel's name contains "AFG: TOLO NEWS".  "AFG: TOLO" matches two.  "AFG: " matches five.  And so on.  One place to learn more about regex is [Regex One](https://regexone.com).
+The filter is specified as a "regular expression".  Teaching regular expressions is out of scope for this tutorial, but in a nutshell, a regular expression [or **regex**] is a recipe for matching text.  
+For example, the regex "AFG: TOLO NEWS" matches one channel above; one channel's name contains "AFG: TOLO NEWS".  
+"AFG: TOLO" matches two.  
+"AFG: " matches five.  And so on.  
+
+One place to learn more about regex is [Regex One](https://regexone.com).
 
 Let's add a filter to bring in those two "TOLO" channels.  Of course, in your case, there will probably be different channels listed, so put something in the filter that matches more than one channel, if possible.
 
