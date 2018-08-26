@@ -38,19 +38,16 @@ PANI[0000] error getting m3u                             error="open iptv.m3u: n
 
 There's our first error.  Telly requires an M3U playlist from your iptv provider.  In this example we will be using an Iris account.  
 
-You can specify the playlist as an URL or a file.  If you don't specify a playlist, telly will look for a file called "iptv.m3u" in the same directory.  To keep the command lines in this tutorial short, we're going to utilize that default and download our playlist into a local file.
+Your playlist URL is going to be something like this:
+`http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts`
 
-Download the playlist into a file using curl:
-```bash
-➜  telly-1.0.3.darwin-amd64 curl -f -o iptv.m3u "<YOUR_IPTV_M3U_URL>"
-```
+From here, substitute your IPTV M3U URL wherever you see "<IPTV_M3U_URL>"
 
 Now run telly again
 ```bash
-➜  telly-1.0.3.darwin-amd64 ./telly
+➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL>
 INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
 INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-WARN[0000] using default m3u option, 'iptv.m3u'. launch telly with the --iptv.playlist=yourfile.m3u option to change this!
 INFO[0000] found 0 channels
 ```
 Telly read the playlist, but found no channels.  This is because the standard filtering behavior is to **exclude** things that match the default filter, and the default filter matches everything.
@@ -58,10 +55,9 @@ Telly read the playlist, but found no channels.  This is because the standard fi
 The `--filter.regex-inclusive` flag will flip that behavior so that telly will **include** everything that matches the filter.  Add that flag and run telly again, but before you do so you'll have to quit telly.  You'll probably have to do that after every telly command from here on.  Quit telly by typing control-C.
 
 ```bash
-➜  telly-1.0.3.darwin-amd64 ./telly --filter.regex-inclusive
+➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL> --filter.regex-inclusive
 INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
 INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-WARN[0000] using default m3u option, 'iptv.m3u'. launch telly with the --iptv.playlist=yourfile.m3u option to change this!
 INFO[0000] found 8015 channels
 WARN[0000] telly has loaded more than 420 channels. Plex does not deal well with more than this amount and will more than likely hang when trying to fetch channels. You have been warned!
 ```
@@ -72,17 +68,21 @@ Let's add a basic filter.  At this point, the things you enter will be different
 Let’s look at the last few lines in the playlist:
 
 ```bash
-➜  telly-1.0.3.darwin-amd64 tail iptv.m3u
+➜  telly-1.0.3.darwin-amd64 curl -fL "<IPTV_M3U_URL>" | tail
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 1638k  100 1638k    0     0  1493k      0  0:00:01  0:00:01 --:--:-- 1494k
 #EXTINF:-1 tvg-id="" tvg-name="AFG: SHAMSHAD" tvg-logo="http://picon.helixhosting.ninja/26944.png" group-title="AFGHANISTAN",AFG: SHAMSHAD
-http://irislinks.net:83/live/97835768/37213110/263016.ts
+http://irislinks.net:83/live/REDACTED/REDACTED/263016.ts
 #EXTINF:-1 tvg-id="" tvg-name="AFG: SROOD" tvg-logo="http://picon.helixhosting.ninja/26943.png" group-title="AFGHANISTAN",AFG: SROOD
-http://irislinks.net:83/live/97835768/37213110/263015.ts
+http://irislinks.net:83/live/REDACTED/REDACTED/263015.ts
 #EXTINF:-1 tvg-id="" tvg-name="AFG: TAMADON TV" tvg-logo="http://picon.helixhosting.ninja/26942.png" group-title="AFGHANISTAN",AFG: TAMADON TV
-http://irislinks.net:83/live/97835768/37213110/263014.ts
+http://irislinks.net:83/live/REDACTED/REDACTED/263014.ts
 #EXTINF:-1 tvg-id="" tvg-name="AFG: TOLO" tvg-logo="http://picon.helixhosting.ninja/26941.png" group-title="AFGHANISTAN",AFG: TOLO
-http://irislinks.net:83/live/97835768/37213110/263013.ts
+http://irislinks.net:83/live/REDACTED/REDACTED/263013.ts
 #EXTINF:-1 tvg-id="" tvg-name="AFG: TOLO NEWS" tvg-logo="http://picon.helixhosting.ninja/26940.png" group-title="AFGHANISTAN",AFG: TOLO NEWS
-http://irislinks.net:83/live/97835768/37213110/263012.ts%                                                                                                                              ➜
+http://irislinks.net:83/live/REDACTED/REDACTED/263012.ts
 ```
 
 By default, telly is going to run the filter on the "**tvg-name**" field.
@@ -92,28 +92,25 @@ The filter is specified as a "regular expression".  Teaching regular expressions
 Let's add a filter to bring in those two "TOLO" channels.  Of course, in your case, there will probably be different channels listed, so put something in the filter that matches more than one channel, if possible.
 
 ```bash
-➜  telly-1.0.3.darwin-amd64 ./telly --filter.regex-inclusive --filter.regex="AFG: TOLO"
+➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL> --filter.regex-inclusive --filter.regex="AFG: TOLO"
 INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
 INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-WARN[0000] using default m3u option, 'iptv.m3u'. launch telly with the --iptv.playlist=yourfile.m3u option to change this!
 INFO[0000] found 2 channels
 ```
 There's the two channels.  If you run this again without `--filter.regex-inclusive`, the channel count will be the total **minus** 2, since now it's excluding things that match the filter:
 ```bash
-➜  telly-1.0.3.darwin-amd64 ./telly --filter.regex="AFG: TOLO"
+➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL> --filter.regex="AFG: TOLO"
 INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
 INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-WARN[0000] using default m3u option, 'iptv.m3u'. launch telly with the --iptv.playlist=yourfile.m3u option to change this!
 INFO[0000] found 8013 channels
 ```
 Typically, you'll be using `--filter.regex-inclusive` and specifying a list of things to **keep**, since you'll be filtering the majority of the channels from your playlist to get down below Plex's 420-channel limit.
 
 For example, say I want all the ESPN channels, all the premium movie channels, all the Fox Sports channels:
 ```bash
-➜  telly-1.0.3.darwin-amd64 ./telly --filter.regex-inclusive --filter.regex="ESPN|HBO|Showtime|Cinemax|Fox Sports"
+➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL> --filter.regex-inclusive --filter.regex="ESPN|HBO|Showtime|Cinemax|Fox Sports"
 INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
 INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-WARN[0000] using default m3u option, 'iptv.m3u'. launch telly with the --iptv.playlist=yourfile.m3u option to change this!
 INFO[0000] found 146 channels
 ```
 The vertical bars there mean **OR**, so that translates as:
@@ -131,10 +128,9 @@ The last three required flags have to do with networking:
 
 Set the base address to the IP address of the machine which is running telly.  No changes are required to the others. Add those flags and run telly:
 ```bash
-➜  telly-1.0.3.darwin-amd64 ./telly --filter.regex-inclusive --filter.regex="ESPN" --discovery.ssdp --web.listen-address=0.0.0.0:6077 --web.base-address=192.168.1.61:6077
+➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL> --filter.regex-inclusive --filter.regex="ESPN" --discovery.ssdp --web.listen-address=0.0.0.0:6077 --web.base-address=192.168.1.61:6077
 INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
 INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-WARN[0000] using default m3u option, 'iptv.m3u'. launch telly with the --iptv.playlist=yourfile.m3u option to change this!
 INFO[0000] found 57 channels
 INFO[0000] requests_total registered.
 INFO[0000] request_duration_seconds registered.
