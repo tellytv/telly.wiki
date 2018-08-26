@@ -1,5 +1,7 @@
 ### Master branch
 
+All platforms basically works the same way; primarily the differences will be around how the parameters are specified.
+
 ```
 ./telly -h
 usage: telly [<flags>]
@@ -38,6 +40,8 @@ Flags:
                                 The channel number to start exposing from. $(TELLY_IPTV_STARTING_CHANNEL)
       --version                 Show application version.
 ```
+
+
 ### Dev branch
 
 1. Create a telly.config.toml file and place it in /etc/telly/telly.config.toml or $HOME/.telly/telly.config.toml or the directory that telly is in.
@@ -86,4 +90,3 @@ INFO[2018-08-24T18:03:44-05:00] telly is live and on the air!
 INFO[2018-08-24T18:03:44-05:00] Broadcasting from http://1.2.3.4:6077/
 INFO[2018-08-24T18:03:44-05:00] EPG URL: http://1.2.3.4:6077/epg.xml
 ```
-
