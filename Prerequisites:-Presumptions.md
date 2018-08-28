@@ -2,3 +2,6 @@
 1. Plex Media Server with Plex Pass [LiveTV and DVR are currently Plex Pass features]
 1. Basic familiarity with using command line apps.
 1. If you're planning to run it using Docker, a basic understanding of how Docker works.
+
+If you're planning to use Telly on Windows, you'll need:
+1. A means of uncompressing gzipped tar archives.  The release file is a gzipped tar archive.
