@@ -5,3 +5,5 @@
 
 If you're planning to use Telly on Windows, you'll need:
 1. A means of uncompressing gzipped tar archives.  The release file is a gzipped tar archive.
+
+One free tool that can do this is [7-zip](https://www.7-zip.org).
