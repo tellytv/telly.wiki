@@ -21,37 +21,34 @@ Chances are, you want the amd64 release.  Click to download it.
 
 Open your Downloads folder to find the downloaded release.
 
-[[/images/windows/windows-02.png|DOWNLOADED]]
+[[/images/windows/windows-master-02.png|DOWNLOADED]]
 
 Now do the two-step expansion.  Right-click on the downloaded file and choose "7-Zip -> Extract here":
 
-[[/images/windows/windows-03.png|EXTRACT *.TAR.GZ]]
+[[/images/windows/windows-master-03.png|EXTRACT *.TAR.GZ]]
 
 Then repeat with the new file that resulted:
 
-[[/images/windows/windows-04.png|EXTRACT *.TAR]]
+[[/images/windows/windows-master-04.png|EXTRACT *.TAR]]
 
-Double-click on that folder that resulted and you'll see it contains telly:
+You should have a new folder:
 
-[[/images/windows/windows-05.png|EXTRACT *.TAR]]
-
-Click the back arrow and delete the two archive files.
+[[/images/windows/windows-master-05.png|EXTRACT *.TAR]]
 
 Now open a command prompt, type `cd ` [with the trailing space], drag that folder into the command window, and hit return.
 
-[[/images/windows/windows-06.png|COMMAND PROMPT]]
+[[/images/windows/windows-master-06.png|COMMAND PROMPT]]
 
 We'll be running telly from this window through the remainder of this process.
 
-#WORK IN PROGRESS: BELOW WILL BE FOUND A COPY OF THE LINUX PAGE
-
 And run telly:
 ```cmd
-➜  telly-1.0.3.linux-amd64 ./telly
-INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
-INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-WARN[0000] using default m3u option, 'iptv.m3u'. launch telly with the --iptv.playlist=yourfile.m3u option to change this!
-PANI[0000] error getting m3u                             error="open iptv.m3u: no such file or directory"
+C:\Users\chaz\Downloads\telly-1.0.3.windows-amd64>telly.exe
+[36mINFO[0m[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
+[36mINFO[0m[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:36)
+[33mWARN[0m[0000] using default m3u option, 'iptv.m3u'. launch telly with the --iptv.playlist=yourfile.m3u option to change this!
+[31mPANI[0m[0000] error getting m3u                             [31merror[0m="open iptv.m3u: The system cannot find the file specified."
+panic: (*logrus.Entry) (0xb04740,0xc0420954f0)
 ```
 > Note: telly will often produce more output than will be shown here; typically the material elided here will be error messages that would only serve as clutter here.
 
@@ -62,27 +59,29 @@ Your playlist URL is going to be something like this:
 
 From here, substitute your IPTV M3U URL wherever you see "<IPTV_M3U_URL>"
 
-Now run telly again
-```bash
-➜  telly-1.0.3.linux-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL>
-INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
-INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-INFO[0000] found 0 channels
+Now run telly again with the `iptv.playlist` parameter
+```cmd
+C:\Users\chaz\Downloads\telly-1.0.3.windows-amd64>telly.exe --iptv.playlist="<IPTV_M3U_URL>"
+[36mINFO[0m[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
+[36mINFO[0m[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:36)
+[36mINFO[0m[0001] found 0 channels
 ```
+
 Telly read the playlist, but found no channels.  This is because the standard filtering behavior is to **exclude** things that match the default filter, and the default filter matches everything.
 
 The `--filter.regex-inclusive` flag will flip that behavior so that telly will **include** everything that matches the filter.  Add that flag and run telly again, but before you do so you'll have to quit telly.  You'll probably have to do that after every telly command from here on.  Quit telly by typing control-C.
 
-```bash
-➜  telly-1.0.3.linux-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL> --filter.regex-inclusive
-INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
-INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-INFO[0000] found 8015 channels
-WARN[0000] telly has loaded more than 420 channels. Plex does not deal well with more than this amount and will more than likely hang when trying to fetch channels. You have been warned!
-```
+```cmd
+C:\Users\chaz\Downloads\telly-1.0.3.windows-amd64>telly.exe --iptv.playlist="<IPTV_M3U_URL>" --filter.regex-inclusive
+[36mINFO[0m[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
+[36mINFO[0m[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:36)
+[36mINFO[0m[0001] found 7957 channels
+[33mWARN[0m[0001] telly has loaded more than 420 channels. Plex does not deal well with more than this amount and will more than likely hang when trying to fetch channels. You have been warned!```
 You can see that now telly is including **all** the channels from the playlist.  Your channel count will probably differ from the above.
 
 Let's add a basic filter.  At this point, the things you enter will be different from the values here, unless you're also using IrisTV, because your playlist will contain different channels with different names.
+
+#WORK IN PROGRESS: BELOW WILL BE FOUND A COPY OF THE LINUX PAGE
 
 Let’s look at the last few lines in the playlist:
 
