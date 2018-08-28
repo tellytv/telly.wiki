@@ -76,7 +76,9 @@ C:\Users\chaz\Downloads\telly-1.0.3.windows-amd64>telly.exe --iptv.playlist="<IP
 [36mINFO[0m[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
 [36mINFO[0m[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:36)
 [36mINFO[0m[0001] found 7957 channels
-[33mWARN[0m[0001] telly has loaded more than 420 channels. Plex does not deal well with more than this amount and will more than likely hang when trying to fetch channels. You have been warned!```
+[33mWARN[0m[0001] telly has loaded more than 420 channels. Plex does not deal well with more than this amount and will more than likely hang when trying to fetch channels. You have been warned!
+```
+
 You can see that now telly is including **all** the channels from the playlist.  Your channel count will probably differ from the above.
 
 Let's add a basic filter.  At this point, the things you enter will be different from the values here, unless you're also using IrisTV, because your playlist will contain different channels with different names.
