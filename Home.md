@@ -47,7 +47,7 @@
 - [[Logs]]
 
 ## Community ##
-- [Discord]((https://discord.gg/bnNC8qX))
+- [Discord](https://discord.gg/bnNC8qX)
 
 ## External Links ##
 - [[Something about regex|Regular Expressions]]
