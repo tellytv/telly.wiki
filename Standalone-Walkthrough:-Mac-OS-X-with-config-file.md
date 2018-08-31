@@ -45,120 +45,183 @@ There are only a few flags, but the best practice is to leave all the configurat
 
 Step one is to create a config file.
 
-
----------------
-
-Now run telly again
-```bash
-➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL>
-INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
-INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-INFO[0000] found 0 channels
+Download the config file template and open it in an editor. The command below will open the file in TextEdit, which comes with OS X:
 ```
-Telly read the playlist, but found no channels.  This is because the standard filtering behavior is to **exclude** things that match the default filter, and the default filter matches everything.
-
-The `--filter.regex-inclusive` flag will flip that behavior so that telly will **include** everything that matches the filter.  Add that flag and run telly again, but before you do so you'll have to quit telly.  You'll probably have to do that after every telly command from here on.  Quit telly by typing control-C.
-
-```bash
-➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL> --filter.regex-inclusive
-INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
-INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-INFO[0000] found 8015 channels
-WARN[0000] telly has loaded more than 420 channels. Plex does not deal well with more than this amount and will more than likely hang when trying to fetch channels. You have been warned!
+➜  telly-1.1.0.2.darwin-amd64 curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.toml
+➜  telly-1.1.0.2.darwin-amd64 open -e telly.config.toml
 ```
-You can see that now telly is including **all** the channels from the playlist.  Your channel count will probably differ from the above.
 
-Let's add a basic filter.  At this point, the things you enter will be different from the values here, unless you're also using IrisTV, because your playlist will contain different channels with different names.
+[[/images/osx/editing.png|file open in editor]]
 
-Let’s look at the last few lines in the playlist:
+The first thing we will change is the [Web] section; for purposes of this how-to, nothing above that needs to change.
 
-```bash
-➜  telly-1.0.3.darwin-amd64 curl -fL "<IPTV_M3U_URL>" | tail
+We need the local IP address of your Mac.  In your terminal, type `ifconfig | grep "inet "`:
 
+```
+➜  telly-1.1.0.2.darwin-amd64 ifconfig | grep "inet "
+	inet 127.0.0.1 netmask 0xff000000
+	inet 192.168.1.61 netmask 0xffffff00 broadcast 192.168.1.255
+```
+
+That `192.168.1.61` is the value we need [yours will probably be different].  Change the `Base-Address` setting in the config file to match what was reported in your case:
+```
+[Web]
+  Base-Address = "192.168.1.61:6077"   # Set this to the IP address of the machine telly runs on
+  Listen-Address = "0.0.0.0:6077" # this can stay as-is
+```
+
+Next, configure a source.  There are two options:
+1. A known named source, which as of this writing is one of: "Vaders", "area51", "Iris", OR "IPTV-EPG"
+1. Any source that provides an M3U URL [or file] and maybe an EPG XML URL [or file].
+
+For purposes of this tutorial, I'll use an Iris account, but I'll configure it as a custom account since I'm expecting that everyone reading this has an iptv account that provides M3U and EPG links.
+
+Delete all the Source blocks EXCEPT for the "Custom" source, and enter your M3U and EPG URLs.  Comment out the four filter-related lines:
+
+```
+[[Source]]
+  Provider = "Custom"
+  M3U = "http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts"
+  EPG = "http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED"
+#  Filter = "Sports|Premium Movies|United States.*|USA"
+#  FilterKey = "group-title"
+#  FilterRaw = false
+#  Sort = "group-title"
+```
+
+Save the file, go back to your terminal, and run telly.  You should see something like this:
+
+```
+➜  telly-1.1.0.2.darwin-amd64 ./telly
+INFO[2018-08-30T20:34:02-05:00] telly is preparing to go live (version=1.1.0.2, branch=dev, revision=f1de7f04430f9f6d35ad7caf55d4d5360a1d681c)
+INFO[2018-08-30T20:34:02-05:00] Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts
+INFO[2018-08-30T20:34:46-05:00] Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED
+INFO[2018-08-30T20:41:50-05:00] Loaded 9881 channels into the lineup from
+PANI[2018-08-30T20:41:50-05:00] telly has loaded more than 420 channels (9881) into the lineup. Plex does not deal well with more than this amount and will more than likely hang when trying to fetch channels. You must use regular expressions to filter out channels. You can also start another Telly instance.
+panic: (*logrus.Entry) (0x17cc520,0xc420296140)
+```
+
+Hurray, our first error.
+
+Plex has a limit of 420 channels; more than that result in unpredictable behavior.  Because of this, telly will panic and exit if more than 420 channels are loaded.
+
+That brings us to filtering.
+
+It's impossible to come up with a generic solution for filtering.  You're going to be applying a regular expression to portions of the lines in your M3U file to end up with just the channels you want.  I'll go through an exercise here to filter my Iris channel list.  You should be able to adapt what you see here easily.
+
+Most IPTV providers split channels into "Groups"; "BRAZIL", "UK SPORTS", "Premium Movies", etc.  So, an easy way to filter is by those group titles.
+
+A channel in an M3U file will be identified with a line like this:
+```
+#EXTINF:-1 tvg-id="skysportsnews.uk" tvg-name="VIP Sky Sports News FHD" tvg-logo="http://picon.helixhosting.ninja/30950.png" group-title="UK VIP HD/FHD",VIP Sky Sports News FHD
+```
+That "group-title" is what we're interested in.  So, we need a list of all the group-titles in the M3U so we can sort out which we want to keep.
+
+Here's a terminal one-liner that will produce that list:
+```
+curl -fL "YOUR_M3U_URL" | gsed 's/ \(group-title=".*"\),/\n\1\n/' | egrep -i -e "group-title" | sort | uniq
+```
+
+Copy that over to your text editor, replace `YOUR_M3U_URL` with your M3U URL, and paste the whole thing into your terminal.  You should see something like this:
+```
+➜  telly-1.1.0.2.darwin-amd64 curl -fL "http://irislinks.net:83/get.php?username=USER&password=PASS&type=m3u_plus&output=ts" | gsed 's/ \(group-title=".*"\),/\n\1\n/' | egrep -i -e "group-title" | sort | uniq
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-100 1638k  100 1638k    0     0  1493k      0  0:00:01  0:00:01 --:--:-- 1494k
-#EXTINF:-1 tvg-id="" tvg-name="AFG: SHAMSHAD" tvg-logo="http://picon.helixhosting.ninja/26944.png" group-title="AFGHANISTAN",AFG: SHAMSHAD
-http://irislinks.net:83/live/REDACTED/REDACTED/263016.ts
-#EXTINF:-1 tvg-id="" tvg-name="AFG: SROOD" tvg-logo="http://picon.helixhosting.ninja/26943.png" group-title="AFGHANISTAN",AFG: SROOD
-http://irislinks.net:83/live/REDACTED/REDACTED/263015.ts
-#EXTINF:-1 tvg-id="" tvg-name="AFG: TAMADON TV" tvg-logo="http://picon.helixhosting.ninja/26942.png" group-title="AFGHANISTAN",AFG: TAMADON TV
-http://irislinks.net:83/live/REDACTED/REDACTED/263014.ts
-#EXTINF:-1 tvg-id="" tvg-name="AFG: TOLO" tvg-logo="http://picon.helixhosting.ninja/26941.png" group-title="AFGHANISTAN",AFG: TOLO
-http://irislinks.net:83/live/REDACTED/REDACTED/263013.ts
-#EXTINF:-1 tvg-id="" tvg-name="AFG: TOLO NEWS" tvg-logo="http://picon.helixhosting.ninja/26940.png" group-title="AFGHANISTAN",AFG: TOLO NEWS
-http://irislinks.net:83/live/REDACTED/REDACTED/263012.ts
+100 2077k  100 2077k    0     0  45232      0  0:00:47  0:00:47 --:--:-- 43858
+group-title=""
+group-title="2018 MOVIES"
+group-title="24/7 ADULT CARTOONS"
+group-title="24/7 KIDS MOVIES"
+group-title="24/7 KIDS TV SHOWS"
+group-title="24/7 LATIN CHANNELS"
+group-title="24/7 LOCAL STREAMS [offline]"
+group-title="24/7 MOVIES"
+group-title="24/7 TV SHOWS"
+group-title="ADULTS ONLY"
+group-title="AFGHANISTAN"
+... SNIP ...
+group-title="SWITZERLAND / DENMARK"
+group-title="THAILAND"
+group-title="TOP COMEDY MOVIES"
+group-title="TOP HORROR MOVIES"
+group-title="TURKISH"
+group-title="UK DOCUMENTARIES"
+group-title="UK ENTERTAINMENT"
+group-title="UK KIDS NETWORKS"
+group-title="UK MOVIE NETWORKS"
+group-title="UK NEWS NETWORKS"
+group-title="UK SPORTS NETWORKS"
+group-title="UK VIP HD/FHD"
+group-title="UK VIP SD"
+group-title="URBAN MOVIES"
+group-title="USA & CANADA SPORTS"
+group-title="USA ENTERTAINMENT"
+group-title="USA KIDS NETWORKS"
+group-title="USA LOCAL NETWORKS"
+group-title="USA MOVIE NETWORKS"
+group-title="USA NEWS NETWORKS"
+group-title="USA VIP HD"
+group-title="WRESTLING/MMA/BOXING REPLAY"
+```
+> What does that command do? The `|` is called a "pipe", and it means "send the output from the previous command into the next command. So, that command line will download the playlist, send it to a command that will put all the "group-title"s on lines of their own, then send that output to a command that will extract JUST those lines, then sort that list and show us just the unique ones.
+
+Say we want to end up with:
+1. UK Sports
+1. All the movie networks
+
+Back in the config file, I'm going to uncomment the filtering lines and modify them like this:
+
+```
+[[Source]]
+  Provider = "Custom"
+  M3U = "http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts"
+  EPG = "http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED"
+  Filter = "UK SPORTS|MOVIE NETWORKS"
+  FilterKey = "group-title"
+  FilterRaw = false
+  Sort = "group-title"
 ```
 
-By default, telly is going to run the filter on the "**tvg-name**" field.
+`FilterKey` tells telly what field from the M3U line to look in.
+That `Filter` means "Look for channels where group-title contains 'MACEDONIA' OR 'LOCAL' OR 'UK SPORTS' OR 'USA'".
+If `FilerRaw` was true, That filter would be applied to the entire line, not just the `group-title`.
 
-The filter is specified as a "regular expression".  Teaching regular expressions is out of scope for this tutorial, but in a nutshell, a regular expression [or **regex**] is a recipe for matching text.  
-For example, the regex "AFG: TOLO NEWS" matches one channel above; one channel's name contains "AFG: TOLO NEWS".  
-"AFG: TOLO" matches two.  
-"AFG: " matches five.  And so on.  
-
-One place to learn more about regex is [Regex One](https://regexone.com).
-
-Let's add a filter to bring in those two "TOLO" channels.  Of course, in your case, there will probably be different channels listed, so put something in the filter that matches more than one channel, if possible.
-
-```bash
-➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL> --filter.regex-inclusive --filter.regex="AFG: TOLO"
-INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
-INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-INFO[0000] found 2 channels
+This filter should pull in all the channels from:
 ```
-There's the two channels.  If you run this again without `--filter.regex-inclusive`, the channel count will be the total **minus** 2, since now it's excluding things that match the filter:
-```bash
-➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL> --filter.regex="AFG: TOLO"
-INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
-INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-INFO[0000] found 8013 channels
+group-title="UK MOVIE NETWORKS"
+group-title="UK SPORTS NETWORKS"
+group-title="USA MOVIE NETWORKS"
 ```
-Typically, you'll be using `--filter.regex-inclusive` and specifying a list of things to **keep**, since you'll be filtering the majority of the channels from your playlist to get down below Plex's 420-channel limit.
+Save the config file and run telly again:
 
-For example, say I want all the ESPN channels, all the premium movie channels, all the Fox Sports channels:
-```bash
-➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL> --filter.regex-inclusive --filter.regex="ESPN|HBO|Showtime|Cinemax|Fox Sports"
-INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
-INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-INFO[0000] found 146 channels
 ```
-The vertical bars there mean **OR**, so that translates as:
->'give me channels whose name includes "ESPN" OR "HBO" OR "Showtime" OR "Cinemax" OR "Fox Sports"'.
+➜  telly-1.1.0.2.darwin-amd64 ./telly
+INFO[2018-08-31T12:54:07-05:00] telly is preparing to go live (version=1.1.0.2, branch=dev, revision=f1de7f04430f9f6d35ad7caf55d4d5360a1d681c)
+INFO[2018-08-31T12:54:07-05:00] Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts
+INFO[2018-08-31T12:54:08-05:00] Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED
+INFO[2018-08-31T12:54:29-05:00] Loaded 126 channels into the lineup from
+INFO[2018-08-31T12:54:29-05:00] telly is live and on the air!
+INFO[2018-08-31T12:54:29-05:00] Broadcasting from http://0.0.0.0:6077/
+INFO[2018-08-31T12:54:29-05:00] EPG URL: http://0.0.0.0:6077/epg.xml
+```
+Now those 9881 channels have been filtered down to 126.
 
-Devising a regex that matches the channels you want to include is left as an exercise for the reader.  It will depend entirely on how your IPTV provider names channels.  I will use just "ESPN" to keep the channel list short.  You should do something similar; enter a filter that results in a short list of channels.
+This will be an iterative process for you to come up with the regex that includes all the channels you're interested in.
 
-The last three required flags have to do with networking:
-```
---discovery.ssdp 
---web.listen-address=0.0.0.0:6077
---web.base-address=192.168.1.61:6077
-```
-`--discovery.ssdp` sets up some networking that Plex uses to discover the virtual DVR.  The other two control what IP address telly listens on, and what IP address Telly tells Plex to connect to.
+>One place to learn more about regex is [Regex One](https://regexone.com).
 
-Set the base address to the IP address of the machine which is running telly.  No changes are required to the others. Add those flags and run telly:
-```bash
-➜  telly-1.0.3.darwin-amd64 ./telly --iptv.playlist=<IPTV_M3U_URL> --filter.regex-inclusive --filter.regex="ESPN" --discovery.ssdp --web.listen-address=0.0.0.0:6077 --web.base-address=192.168.1.61:6077
-INFO[0000] Starting telly (version=1.0.3, branch=master, revision=e543e7080a57eb6d7b6dd4b0ad27b789d3aa6c08)
-INFO[0000] Build context (go=go1.10.3, user=root@21d9dfe90d82, date=20180811-23:23:07)
-INFO[0000] found 57 channels
-INFO[0000] requests_total registered.
-INFO[0000] request_duration_seconds registered.
-INFO[0000] response_size_bytes registered.
-INFO[0000] request_size_bytes registered.
-INFO[0000] Listening and serving HTTP on 0.0.0.0:6077
-```
 That's it; telly is running.
 
 To verify this, open a new terminal window and request the default page from telly [or course, replace "192.168.1.61" with the appropriate address]:
 ```bash
 ➜  ~ curl http://192.168.1.61:6077
-<root xmlns="urn:schemas-upnp-org:device-1-0"><specVersion><major>1</major><minor>0</minor></specVersion><URLBase>http://192.168.1.61:6077</URLBase><device><deviceType>urn:schemas-upnp-org:device:MediaServer:1</deviceType><friendlyName>HDHomerun (telly)</friendlyName><manufacturer>Silicondust</manufacturer><modelName>HDTC-2US</modelName><modelNumber>HDTC-2US</modelNumber><serialNumber></serialNumber><UDN>uuid:12345678</UDN></device></root>
-```
+<root xmlns="urn:schemas-upnp-org:device-1-0"><specVersion><major>1</major><minor>0</minor></specVersion><URLBase>http://192.168.1.61:6077</URLBase><device><deviceType>urn:schemas-upnp-org:device:MediaServer:1</deviceType><friendlyName>HDHomerun (telly)</friendlyName><manufacturer>Silicondust</manufacturer><modelName>HDTC-2US</modelName><modelNumber>HDTC-2US</modelNumber><serialNumber></serialNumber><UDN>uuid:12345678</UDN></device></root>%                                    ```
 Check the channel list by requesting the lineup:
 ```bash
 ➜  ~ curl http://192.168.1.61:6077/lineup.json
-[{"GuideNumber":"10000","GuideName":"PS ESPN","URL":"http://192.168.1.61:6077/stream/aHR0cDovL2lyaXNsaW5rcy5uZXQ6ODMvbGl2ZS85NzgzNTc2OC8zNzIxMzExMC8zMDczOTgudHM="},{"GuideNumber":"10001","GuideName":"PS ESPN Deportes","URL":"http://192.168.1.61:6077/stream/aHR0cDovL2lyaXNsaW5rcy5uZXQ6ODMvbGl2ZS85NzgzNTc2OC8zNzIxMzExMC8zMDc0MDMudHM="},{"GuideNumber":"10002","GuideName":"PS ESPN Goal Line","URL":"http://192.168.1.61:6077/stream/aHR0cDovL2lyaXNsaW5rcy5uZXQ6ODMvbGl2ZS85NzgzNTc2OC8zNzIxMzExMC8zMDczMjAudHM="},{"GuideNumber":"10003","GuideName":"PS E
+[{"GuideName":"UK At the races","GuideNumber":"10000","URL":"http://192.168.1.61:6077/auto/v10000"},{"GuideName":"UK BT SPORTS 1 SD","GuideNumber":"10001","URL":"http://192.168.1.61:6077/auto/v10001"},{"GuideName":"UK BT SPORTS 2 FHD","GuideNumber":"10002","HD":1,"URL":"http://192.168.1.61:6077/auto/v10002"},{"GuideName":"UK BT SPORTS 2 HD","GuideNumber":"10003","HD":1,"URL":"http://192.168.1.61:6
 **REMAINDER CLIPPED**
 ```
 That will produce a lot of JSON output, but as you scroll through you should recognize your channel names.
+
+You should now be able to move on to adding the Telly Virtual DVR to Plex.
