@@ -163,7 +163,9 @@ group-title="USA NEWS NETWORKS"
 group-title="USA VIP HD"
 group-title="WRESTLING/MMA/BOXING REPLAY"
 ```
-> What does that command do? The `|` is called a "pipe", and it means "send the output from the previous command into the next command. So, that command line will download the playlist, send it to a command that will put all the "group-title"s on lines of their own, then send that output to a command that will extract JUST those lines, then sort that list and show us just the unique ones.
+> What does that command do? The `|` is called a "pipe", and it means "send the output from the previous command into the next command". 
+
+>So, that command line will download the playlist, send it to a command that will put all the "group-title"s on lines of their own, then send that output to a command that will extract JUST those lines, then sort that list and show us just the unique ones.
 
 Say we want to end up with:
 1. UK Sports
@@ -188,9 +190,9 @@ If `FilerRaw` was true, That filter would be applied to the entire line, not jus
 
 This filter should pull in all the channels from:
 ```
-group-title="UK MOVIE NETWORKS"
-group-title="UK SPORTS NETWORKS"
-group-title="USA MOVIE NETWORKS"
+group-title="UK MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
+group-title="UK SPORTS NETWORKS" because this group name contains "UK SPORTS"
+group-title="USA MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
 ```
 Save the config file and run telly again:
 
@@ -215,7 +217,9 @@ That's it; telly is running.
 To verify this, open a new terminal window and request the default page from telly [or course, replace "192.168.1.61" with the appropriate address]:
 ```bash
 ➜  ~ curl http://192.168.1.61:6077
-<root xmlns="urn:schemas-upnp-org:device-1-0"><specVersion><major>1</major><minor>0</minor></specVersion><URLBase>http://192.168.1.61:6077</URLBase><device><deviceType>urn:schemas-upnp-org:device:MediaServer:1</deviceType><friendlyName>HDHomerun (telly)</friendlyName><manufacturer>Silicondust</manufacturer><modelName>HDTC-2US</modelName><modelNumber>HDTC-2US</modelNumber><serialNumber></serialNumber><UDN>uuid:12345678</UDN></device></root>%                                    ```
+<root xmlns="urn:schemas-upnp-org:device-1-0"><specVersion><major>1</major><minor>0</minor></specVersion><URLBase>http://192.168.1.61:6077</URLBase><device><deviceType>urn:schemas-upnp-org:device:MediaServer:1</deviceType><friendlyName>HDHomerun (telly)</friendlyName><manufacturer>Silicondust</manufacturer><modelName>HDTC-2US</modelName><modelNumber>HDTC-2US</modelNumber><serialNumber></serialNumber><UDN>uuid:12345678</UDN></device></root>
+```
+
 Check the channel list by requesting the lineup:
 ```bash
 ➜  ~ curl http://192.168.1.61:6077/lineup.json
