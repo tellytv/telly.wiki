@@ -6,6 +6,6 @@ docker run -d \
   -p '6077:6077/tcp' \
   -v /path/to/your/telly.config.toml:/etc/telly/telly.config.toml \
   --restart unless-stopped \
-  tellytv/telly:dev
+  tellytv/telly:dev-ffmpeg
 
 docker logs -f telly-test
