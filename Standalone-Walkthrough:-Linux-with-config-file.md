@@ -45,30 +45,43 @@ There are only a few flags, but the best practice is to leave all the configurat
 
 Step one is to create a config file.
 
-Download the config file template and open it in an editor. The command below will open the file in TextEdit, which comes with OS X:
-```
-➜  telly-1.1.0.2.linux-amd64 curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.toml
-➜  telly-1.1.0.2.linux-amd64 nano telly.config.toml
+The default editor in ubuntu is `vi`.  `vi` is a very capable editor, but teaching it to you here is out of scope, so we'll use `nano`.  Let's first make sure that `nano` is installed:
+
+```bash
+➜  telly-docker sudo apt install nano
 ```
 
-[[/images/osx/editing.png|file open in editor]]
+Now download the example config file and open it in nano:
+
+```bash
+➜  telly-docker curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.toml
+➜  telly-docker nano telly.config.toml
+```
+
+[[/images/linux/shell-nano.png|file open in editor]]
 
 The first thing we will change is the [Web] section; for purposes of this how-to, nothing above that needs to change.
 
+Open a new terminal window and ssh into your server.
+
 We need the local IP address of your linux machine.  In your terminal, type `ifconfig | grep "inet "`:
 
-```
-➜  telly-1.1.0.2.linux-amd64 ifconfig | grep "inet "
-	inet 127.0.0.1 netmask 0xff000000
-	inet 192.168.1.61 netmask 0xffffff00 broadcast 192.168.1.255
+```bash
+➜  telly-docker ifconfig | grep "inet "
+        inet 172.18.0.254  netmask 255.255.0.0  broadcast 172.18.255.255
+        inet 172.17.0.1  netmask 255.255.0.0  broadcast 172.17.255.255
+        inet 138.201.53.143  netmask 255.255.255.255  broadcast 0.0.0.0
+        inet 127.0.0.1  netmask 255.0.0.0
 ```
 
-That `192.168.1.61` is the value we need [yours will probably be different].  Change the `Base-Address` setting in the config file to match what was reported in your case:
+That `138.201.53.143` is the value we need [yours will probably be different].  Change the `Base-Address` setting in the config file to match what was reported in your case:
 ```
 [Web]
-  Base-Address = "192.168.1.61:6077"   # Set this to the IP address of the machine telly runs on
+  Base-Address = "138.201.53.143:6077"   # Set this to the IP address of the machine telly runs on
   Listen-Address = "0.0.0.0:6077" # this can stay as-is
 ```
+
+In `nano`, use the arrow keys to navigate, make the change, and hit control-O and return to save the file.
 
 Next, configure a source.  There are two options:
 1. A known named source, which as of this writing is one of: "Vaders", "area51", "Iris", OR "IPTV-EPG"
@@ -77,6 +90,8 @@ Next, configure a source.  There are two options:
 For purposes of this tutorial, I'll use an Iris account, but I'll configure it as a custom account since I'm expecting that everyone reading this has an iptv account that provides M3U and EPG links.
 
 Delete all the Source blocks EXCEPT for the "Custom" source, and enter your M3U and EPG URLs.  Comment out the four filter-related lines:
+
+You can delete lines with nano by putting the cursor on the line and pressing control-K.
 
 ```
 [[Source]]
@@ -88,8 +103,16 @@ Delete all the Source blocks EXCEPT for the "Custom" source, and enter your M3U 
 #  FilterRaw = false
 #  Sort = "group-title"
 ```
+I know it's tempting, but DO NOT change "Custom" to match your provider.  "Custom" in this context is a magic word to telly.  If you want to add an identifier, add a "Name" tag:
 
-Save the file, go back to your terminal, and run telly.  You should see something like this:
+```toml
+[[Source]]
+  Name = "Sooper Cool IPTV"
+```
+
+Save the file and go back to your terminal.  In nano, control-x to exit.  If you haven't saved, press "y" and return to save when asked.
+
+Run telly.  You should see something like this:
 
 ```
 ➜  telly-1.1.0.2.linux-amd64 ./telly
