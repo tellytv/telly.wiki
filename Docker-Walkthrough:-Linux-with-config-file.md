@@ -248,7 +248,7 @@ This will be an iterative process for you to come up with the regex that include
 
 That's it; telly is running.
 
-To verify this, open a new terminal window and request the default page from telly [or course, replace "192.168.1.61" with the appropriate address]:
+To verify this, open a new terminal window and request the default page from telly [or course, replace the IP in the example with the appropriate address]:
 ```bash
 ➜  ~ curl http://138.201.53.143:6077
 <root xmlns="urn:schemas-upnp-org:device-1-0"><specVersion><major>1</major><minor>0</minor></specVersion><URLBase>http://138.201.53.143:6077</URLBase><device><deviceType>urn:schemas-upnp-org:device:MediaServer:1</deviceType><friendlyName>HDHomerun (telly)</friendlyName><manufacturer>Silicondust</manufacturer><modelName>HDTC-2US</modelName><modelNumber>HDTC-2US</modelNumber><serialNumber></serialNumber><UDN>uuid:12345678</UDN></device></root>
