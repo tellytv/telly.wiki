@@ -11,6 +11,7 @@
 - [[Telly|Install: Telly]]
 
 ## Running Telly ##
+- [[Overview|Running Telly: Overview]]
 ### Master Branch ###
 - [[Standalone|Running Telly: Standalone]]
     - [[Mac OS X|Standalone Walkthrough: Mac OS X]]
