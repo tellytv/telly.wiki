@@ -19,7 +19,7 @@ Here's an example configuration file. **You will need to create this file.**  It
   SSDP = true
 
 # Note on running multiple instances of telly
-# There are three things that make up a "key" for a given Telly Virtual DVR:
+# There are three things that make up a "key" for a given Telly Virtual Tuner:
 # Device-ID [required], Device-UUID [optional], and port [required]
 # When you configure your additional telly instances, change:
 # the Device-ID [above] AND
@@ -28,7 +28,7 @@ Here's an example configuration file. **You will need to create this file.**  It
 
 # THIS SECTION IS REQUIRED ########################################################################
 [IPTV]
-  Streams = 1               # number of simultaneous streams that the telly virtual DVR will provide
+  Streams = 1               # number of simultaneous streams that telly virtual tuner will provide
                             # This is often 1, but is set by your iptv provider; for example, 
                             # Vaders provides 5
   Starting-Channel = 10000  # When telly assigns channel numbers it will start here
