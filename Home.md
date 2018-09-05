@@ -35,6 +35,7 @@
     - [[Linux|Docker Walkthrough: Linux with config file]]
     - [[Windows|Docker Walkthrough: Windows with config file]]
     - [[UNRAID|Docker Walkthrough: UNRAID with config file]]
+    - [[NAS - Synology|Docker Walkthrough: Synology NAS with config file]]
     - [[NAS|Docker Walkthrough: NAS with config file]]
 - [[Filtering|Running Telly: Filtering]]
 - [[Config File|Running Telly: Config File]]
