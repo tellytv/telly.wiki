@@ -5,6 +5,12 @@ Here's an example configuration file. **You will need to create this file.**  It
 
 > ATTENTION Windows users: be sure that there isn’t a hidden extension on the file.  Telly can't read its config file if it's named something like `telly.config.toml.txt`.
 
+You can retrieve this example config file from this wiki:
+```bash
+curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.toml
+```
+If you are running Windows, copy-pasting that URL into your web browser should download the file.
+
 ```toml
 # THIS SECTION IS REQUIRED ########################################################################
 [Discovery]                                    # most likely you won't need to change anything here
