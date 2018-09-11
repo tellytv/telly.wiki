@@ -53,14 +53,14 @@ Step one is to create a config file.
 The default editor in ubuntu is `vi`.  `vi` is a very capable editor, but teaching it to you here is out of scope, so we'll use `nano`.  Let's first make sure that `nano` is installed:
 
 ```bash
-➜  telly-docker sudo apt install nano
+➜  telly-1.1.0.2.linux-amd64 sudo apt install nano
 ```
 
 Now download the example config file and open it in nano:
 
 ```bash
-➜  telly-docker curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.toml
-➜  telly-docker nano telly.config.toml
+➜  telly-1.1.0.2.linux-amd64 curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.toml
+➜  telly-1.1.0.2.linux-amd64 nano telly.config.toml
 ```
 
 [[/images/linux/shell-nano.png|file open in editor]]
@@ -72,7 +72,7 @@ Open a new terminal window and ssh into your server.
 We need the local IP address of your linux machine.  In your terminal, type `ifconfig | grep "inet "`:
 
 ```bash
-➜  telly-docker ifconfig | grep "inet "
+➜  telly-1.1.0.2.linux-amd64 ifconfig | grep "inet "
         inet 172.18.0.254  netmask 255.255.0.0  broadcast 172.18.255.255
         inet 172.17.0.1  netmask 255.255.0.0  broadcast 172.17.255.255
         inet 138.201.53.143  netmask 255.255.255.255  broadcast 0.0.0.0
