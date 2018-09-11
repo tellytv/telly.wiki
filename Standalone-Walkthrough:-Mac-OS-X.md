@@ -2,10 +2,10 @@ Rather than describe the general case and leave it to you to figure out how it a
 
 The hope is to avoid common pitfalls and work through a setup known to work to try and head off possible problems and build some understanding.
 
-ATTENTION:
-This walkthrough is specific to the version being shown below, which, as of this writing, is 1.0.3.  If you try to go through this walkthrough, but substitute some other version for the versions shown below, it very well may not work.
+> ATTENTION:
+> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.0.3.  If you try to go through this walkthrough, but substitute some other version for the versions shown below, it very well may not work.
 
-If you're going through this walkthrough, you should perhaps copy-paste the commands below.  Do not substitute what you think may be the "latest version" here.
+> If you're going through this walkthrough, you should perhaps copy-paste the commands below.  Do not substitute what you think may be the "latest version" here.
 
 To start, open a new terminal window.  You should be in your home directory, but to make sure you are, type `cd ~`.
 
