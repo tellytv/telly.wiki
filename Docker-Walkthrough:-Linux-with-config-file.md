@@ -47,7 +47,7 @@ We need the local IP address of your linux machine.  In your terminal, type `ifc
         inet 127.0.0.1  netmask 255.0.0.0
 ```
 
-That `138.201.53.143` is the value we need [yours will probably be different].  Change the `Base-Address` setting in the config file to match what was reported in your case:
+That `138.201.53.143` is the value we need [yours will be different].  Change the `Base-Address` setting in the config file to match what was reported in your case:
 ```
 [Web]
   Base-Address = "138.201.53.143:6077"   # Set this to the IP address of the machine telly runs on
