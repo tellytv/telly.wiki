@@ -244,3 +244,16 @@ Check the channel list by requesting the lineup in the browser:
 That will produce a lot of JSON output, but as you scroll through you should recognize your channel names.
 
 You should now be able to move on to adding the Telly Virtual DVR to Plex.
+
+As an example the same source we configured above as a "Custom" source could be configured as a named "Iris" source like this:
+
+```
+[[Source]]
+  Provider = "Iris"
+  Username = "YOUR_IRIS_USERNAME"
+  Password = "YOUR_IRIS_PASSWORD"
+  Filter = "UK SPORTS|MOVIE NETWORKS"
+  FilterKey = "group-title"
+  FilterRaw = false
+  Sort = "group-title"
+```
