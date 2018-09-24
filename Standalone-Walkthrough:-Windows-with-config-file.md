@@ -215,7 +215,7 @@ Back in the config file, I'm going to uncomment the filtering lines and modify t
 ```
 
 `FilterKey` tells telly what field from the M3U line to look in.
-That `Filter` means "Look for channels where group-title contains 'MACEDONIA' OR 'LOCAL' OR 'UK SPORTS' OR 'USA'".
+That `Filter` means "Look for channels where group-title contains 'UK SPORTS' OR 'MOVIE NETWORKS'".
 If `FilerRaw` was true, That filter would be applied to the entire line, not just the `group-title`.
 
 This filter should pull in all the channels from:

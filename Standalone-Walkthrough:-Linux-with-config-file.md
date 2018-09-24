@@ -1,11 +1,10 @@
+> ATTENTION:
+> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta3.  If you try to go through this walkthrough, but substitute some other version, it probably will not work.
+> If you're going through this walkthrough, you should perhaps copy-paste the commands below.  Do not substitute what you think may be the "latest version" here.
+
 Rather than describe the general case and leave it to you to figure out how it applies to your situation, we will walk through a very specific setup, watch the system work, and then discuss how you can change it to match your specific situation.
 
 The hope is to avoid common pitfalls and work through a setup known to work to try and head off possible problems and build some understanding.
-
-> ATTENTION:
-> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta3.  If you try to go through this walkthrough, but substitute some other version for the versions shown below, it very well may not work.
-
-> If you're going through this walkthrough, you should perhaps copy-paste the commands below.  Do not substitute what you think may be the "latest version" here.
 
 To start, open a new terminal window.  You should be in your home directory, but to make sure you are, type `cd ~`.
 
@@ -213,7 +212,7 @@ Back in the config file, I'm going to uncomment the filtering lines and modify t
 ```
 
 `FilterKey` tells telly what field from the M3U line to look in.
-That `Filter` means "Look for channels where group-title contains 'MACEDONIA' OR 'LOCAL' OR 'UK SPORTS' OR 'USA'".
+That `Filter` means "Look for channels where group-title contains 'UK SPORTS' OR 'MOVIE NETWORKS'".
 If `FilerRaw` was true, That filter would be applied to the entire line, not just the `group-title`.
 
 This filter should pull in all the channels from:
@@ -257,3 +256,14 @@ Check the channel list by requesting the lineup:
 That will produce a lot of JSON output, but as you scroll through you should recognize your channel names.
 
 You should now be able to move on to adding the Telly Virtual DVR to Plex.
+
+```
+[[Source]]
+  Provider = "Iris"
+  Username = "YOUR_IRIS_USERNAME"
+  Password = "YOUR_IRIS_PASSWORD"
+  Filter = "UK SPORTS|MOVIE NETWORKS"
+  FilterKey = "group-title"
+  FilterRaw = false
+  Sort = "group-title"
+```
