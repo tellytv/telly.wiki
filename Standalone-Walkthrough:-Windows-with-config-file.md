@@ -1,3 +1,6 @@
+> ATTENTION:
+> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta4.  If you try to go through this walkthrough, but substitute some other version, it probably will not work.
+
 Windows has some special challenges for this sort of walkthrough; notably the lack of built-in tools to do things like uncompressing the telly release archives and retrieving files from the web.
 
 That means that unlike the Mac OS X and Linux cases. you'll need to install a prerequisite, and some of the steps will be more "Now go do this thing" rather than "type this specific command":
@@ -8,12 +11,12 @@ You need this to decompress and unarchive the gzipped tar archive that you'll do
 
 [[/images/windows/windows-7-zip.png|7-zip website]]
 
-> ATTENTION:
-> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta4.  If you try to go through this walkthrough, but substitute some other version for the versions shown below, it very well may not work.
-
 First, download the telly release appropriate to your Windows installation:
 
 [[/images/windows/windows-00.png|telly releases page]]
+
+> ATTENTION:
+> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta4.  If you try to go through this walkthrough, but substitute some other version, it probably will not work.
 
 Extracting the gzipped tar archive is a two-step process.
 [[/images/windows/windows-02a-downloaded.png|telly downloaded]]
@@ -156,6 +159,19 @@ And telly will exit.
 Hurray, our first error.
 
 Plex has a limit of 420 channels; more than that result in unpredictable behavior.  Because of this, telly will panic and exit if more than 420 channels are loaded.
+
+If, instead, you see something like this:
+
+```cmd
+Z:\Downloads\telly-1.1.0.3.windows-386>telly.exe
+[36mINFO[0m[2018-09-24T11:39:05-05:00] telly is preparing to go live (version=1.1.0.3, branch=dev, revision=cec8d730177b15a6d1f60d879d2db493f9de51a3)
+[36mINFO[0m[2018-09-24T11:39:06-05:00] telly is live and on the air!
+[36mINFO[0m[2018-09-24T11:39:06-05:00] Broadcasting from http://localhost:6077/
+[36mINFO[0m[2018-09-24T11:39:06-05:00] EPG URL: http://localhost:6077/epg.xml
+```
+[Note that there is no mention of reading an M3U file or of channels found before `telly is live and on the air!`]
+
+That indicates that telly did not find its config file.  Go back and verify that the name of the file is exactly `telly.config.toml`.
 
 That brings us to filtering.
 
