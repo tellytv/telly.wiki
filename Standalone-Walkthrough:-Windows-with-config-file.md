@@ -13,7 +13,7 @@ You need this to decompress and unarchive the gzipped tar archive that you'll do
 
 First, download the telly release appropriate to your Windows installation:
 
-[[/images/windows/windows-00.png|telly releases page]]
+[[/images/windows/windows-00a.png|telly releases page]]
 
 > ATTENTION:
 > This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta4.  If you try to go through this walkthrough, but substitute some other version, it probably will not work.
