@@ -12,7 +12,7 @@
 
 ## Running Telly ##
 - [[Overview|Running Telly: Overview]]
-### Master Branch ###
+### Master Branch: 1.0 ###
 - [[Standalone|Running Telly: Standalone]]
     - [[Mac OS X|Standalone Walkthrough: Mac OS X]]
     - [[Linux|Standalone Walkthrough: Linux]]
@@ -24,7 +24,7 @@
     - [[Windows|Docker Walkthrough: Windows]]
     - [[UNRAID|Docker Walkthrough: UNRAID]]
     - [[NAS|Docker Walkthrough: NAS]]
-### Dev Branch ###
+### Dev Branch: 1.1 ###
 - [[Standalone|Running Telly: Standalone with config file]]
     - [[Mac OS X|Standalone Walkthrough: Mac OS X with config file]]
     - [[Linux|Standalone Walkthrough: Linux with config file]]
@@ -39,7 +39,7 @@
     - [[NAS|Docker Walkthrough: NAS with config file]]
 - [[Filtering|Running Telly: Filtering]]
 - [[Config File|Running Telly: Config File]]
-### Telly: TNG ###
+### Telly - TNG: 1.5 ###
 - [[Web Interface|Running Telly: Web Interface]]
 
 ## Plex ##
