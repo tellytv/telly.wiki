@@ -46,7 +46,7 @@
 - [[Adding Telly to Plex|Adding Telly to Plex]]
 
 ## Docker Images ##
-- [[Which version?|The versions behind the tags]]
+- [[Which one should I use?|The versions behind the tags]]
 
 ## Troubleshooting ##
 - [[FAQ]]
