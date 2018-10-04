@@ -45,7 +45,7 @@ telly:
 
 
 ## tellytv/telly:dev
-The standard docker image for the dev branch
+The standard docker image for the dev branch; currently 1.1.0.3 [1.1-Beta4]
 
 ## tellytv/telly:dev-ffmpeg
 This docker image has ffmpeg preinstalled.  If you want to use the ffmpeg feature, use this image.  It may be safest to use this image generally, since it is not much larger than the standard image and allows you to turn the ffmpeg features on and off without requiring changes to your docker run command.
