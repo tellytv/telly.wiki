@@ -12,6 +12,12 @@ There are MANY sources of IPTV.  The `telly` developers have access to a small s
 
 If you want compatibility with a specific IPTV provider, please open an issue with as many specifics as possible. 
 
+Specific providers that probably work are:
+1. Eternal
+1. IrisTV
+1. Area51
+1. Vader [as of 10-4 changes on the Vader side have broken telly in some ways]
+
 ### A source for your EPG [electronic program guide] data.
 
 Typically your iptv provider will provide this in the same way as the M3U.
