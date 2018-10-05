@@ -58,7 +58,7 @@ Once all the channels are matched correctly, click "Continue":
 ## XMLTV EPG
 
 You may have an XMLTV EPG source.  This source could be:
-* telly itself, depending on version
+* telly itself [version 1.1 and above publish EPG]
 * a website like iptv-epg.com
 * your iptv provider
 * something else entirely
@@ -82,7 +82,6 @@ And then present you with a list.  You may have to do the same matching here as 
 
 [[/images/plex/plex-04-dvr-setup-XML-03.png|channels]]
 
-
 ## Guide
 
 With either EPG source, Plex will now load the guide data.  Click "View Guide":
@@ -105,4 +104,11 @@ or "Powered by Gracenote®"
 Once that is done, you might need to restart Plex so the telly tuner is not marked as dead.  _**Generally, when you make any changes to your telly configuration, it is safest to restart Plex.**_
 
 You're done! Enjoy using `telly`. :-)
+
+## EPG tidbits
+
+Some things we've found that may be of use:
+
+* Plex requires particular information in the EPG to discern between movies and TV shows.  Some EPG does not provide those details, and Plex shows everything as a movie.  This is an issue between Plex and the EPG; telly is limited in its ability to address this.  Research is ongoing on ways to address this is future versions of telly; the solution will probably require a paid subscription to Schedules Direct, a source of EPG data.
+* Vader seem to have habit of including incorrect data in their EPG, notably in the date field where they put in things like "1999|2001" or random bits of text.  Fixes have been put in for some of these, but new cases may still come up.  This is Vader's problem, and telly can try to mask it, but as Vader finds new ways to break EPG, telly will need to adapt.  We can't predict capricious breakage.
 
