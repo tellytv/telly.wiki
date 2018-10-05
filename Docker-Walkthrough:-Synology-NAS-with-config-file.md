@@ -50,4 +50,4 @@ Click Apply.
 
 TODO: how to verify it is running?
 
-You can now move on to adding the Telly Virtual Tuner to Plex.
+You should now be able to move on to [add telly to Plex](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex).
