@@ -16,7 +16,7 @@ Add a new docker using the template you just installed.
 
 Click Save and Done and telly should be available at http://YOUR_UNRAID_IP:6077.
 
-You should now be able to move on to adding the telly virtual tuner to Plex.
+You should now be able to move on to [add telly to Plex](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex).
 
 [UNRAID 1.1 template]: https://github.com/tellytv/telly/wiki/files/examples/unraid/Telly-11-ffmpeg.xml
 [UNRAID 1.1a template]: https://github.com/tellytv/telly/wiki/files/examples/unraid/Telly-11.xml
