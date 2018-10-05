@@ -16,11 +16,13 @@ Select the country in the bottom left and ensure Plex has found the channels. De
 [[/images/plex/plex-02-dvr-setup-01.png|dvr channels]]
 
 
-For EPG, you have a two options.
+For EPG, you have a two options.  Plex' built-in EPG and XMLTV EPG.
 
 ## Plex' built-in EPG
 
 If you want to use Plex' built-in EPG, all your channels have to be in the same geo area, because you will have to choose a Post/ZIP code and a TV provider.
+
+To be clear, if you are in the US and your channel list contains channels from, say, the UK and the US, you CANNOT use Plex' built-in EPG, as there is no US TV provider that carries Channel 4 or BBC One or Sky Sports or the like.
 
 Enter your Post/ZIP code and click "Continue":
 
