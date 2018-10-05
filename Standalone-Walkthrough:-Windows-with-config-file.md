@@ -259,7 +259,7 @@ Check the channel list by requesting the lineup in the browser:
 
 That will produce a lot of JSON output, but as you scroll through you should recognize your channel names.
 
-You should now be able to move on to adding the Telly Virtual DVR to Plex.
+You should now be able to move on to [add telly to Plex](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex).
 
 As an example the same source we configured above as a "Custom" source could be configured as a named "Iris" source like this:
 
