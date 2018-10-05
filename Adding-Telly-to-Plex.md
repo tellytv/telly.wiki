@@ -1,8 +1,78 @@
-1. Once `telly` is running, you can add it to Plex. **Plex Live requires Plex Pass at the time of writing**
-1. Navigate to `app.plex.tv` and make sure you're logged in. Go to Settings -> Server -> Live TV & DVR
-1. Click 'Setup' or 'Add'. The Telly virtual DVR should show up automatically.  If it doesn't, press the text to add it manually - input `THE_IP_WHERE_TELLY_IS:6077` (or whatever port you're using)
-1. Plex will find your device (in some cases it continues to load but the continue button becomes orange, i.e. clickable. Click it) - select the country in the bottom left and ensure Plex has found the channels. Proceed.
-1. Once you get to the channel listing, `telly` currently __doesn't__ have any idea of EPG data so it __starts the channel numbers at 10000 to avoid complications__ with selecting channels at this stage. EPG APIs will come in the future, but for now you'll have to manually match up what `telly` is telling Plex to the actual channel numbers. For UK folk, `Sky HD` is the best option I've found. *If you're using the dev branch, telly publishes it's own EPG URL that you can enter instead of the postcode/provider.*
-1. Once you've matched up all the channels, hit next and Plex will start downloading necessary EPG data.
-1. Once that is done, you might need to restart Plex so the telly tuner is not marked as dead.  _**Generally, when you make any changes to your telly configuration, it is safest to restart Plex.**_
-1. You're done! Enjoy using `telly`. :-)
+Once `telly` is running, you can add it to Plex. **Plex Live requires Plex Pass at the time of writing**
+
+Navigate to `app.plex.tv` and make sure you're logged in. Go to Settings -> Server -> Live TV & DVR
+[[/images/plex/plex-00-add-dvr.png|add dvr]]
+
+Click 'Setup Plex DVR'. The Telly virtual DVR should show up automatically.  If it doesn't, press the text to add it manually - input `THE_IP_WHERE_TELLY_IS:6077` (or whatever port you're using)
+[[/images/plex/plex-01-dvr-address.png|dvr address]]
+
+Plex will find your device (in some cases it continues to load but the continue button becomes orange, i.e. clickable. Click it) - select the country in the bottom left and ensure Plex has found the channels. Depending on the version of `telly` you are using, the channels may start at 10000. Proceed.
+[[/images/plex/plex-02-dvr-setup-01.png|dvr channels]]
+
+For EPG, you have a two options.
+
+## Plex' built-in EPG
+
+If you want to use Plex' built-in EPG, all your channels have to be in the same geo area, because you will have to choose a Post/ZIP code and a TV provider.
+
+Enter your Post/ZIP code and click "Continue":
+[[/images/plex/plex-03-dvr-setup-ZIP-02.png|Entering ZIP]]
+
+Telly will search for TV providers in your area:
+[[/images/plex/plex-03-dvr-setup-ZIP-03.png|Waiting]]
+
+Choose a provider that matches your channel list most closely and click "Continue":
+[[/images/plex/plex-03-dvr-setup-ZIP-04.png|TV provider]]
+
+Plex shows your channels and its best guess as to the corresponding EPG channel:
+[[/images/plex/plex-03-dvr-setup-ZIP-05.png|Matching 01]]
+
+Channels it couldn't auto-match are unchecked by default.
+
+You'll need to choose the correct EPG channel for any that matched incorrectly or not at all.
+[[/images/plex/plex-03-dvr-setup-ZIP-06.png|choosing]]
+
+Be slow and diligent.  If you assign the same EPG to two channels, Plex will throw an error to that effect when you save but it will not identify the duplicate.
+
+Once all the channels are matched correctly, click "Continue":
+[[/images/plex/plex-03-dvr-setup-ZIP-07.png|Matching done]]
+
+
+## XMLTV EPG
+
+You may have an XMLTV EPG source.  This source could be:
+* telly itself, depending on version
+* a website like iptv-epg.com
+* your iptv provider
+* something else entirely
+
+In the initial EPG setup, click that orange text "Have an XMLTV guide..."
+[[/images/plex/plex-03-dvr-setup-ZIP-01.png|EPG start]]
+
+Enter the source for your EPG.  This can be an URL or a file path.  Click "Continue":
+[[/images/plex/plex-04-dvr-setup-XML-01.png|entered URL]]
+
+Plex will load the channels:
+[[/images/plex/plex-04-dvr-setup-XML-02.png|Loading]]
+
+And then present you with a list.  You may have to do the same matching here as described above.  In this case, I'm using telly-supplied EPG, so the channels automatically match.  Click "Continue":
+[[/images/plex/plex-04-dvr-setup-XML-03.png|channels]]
+
+## Guide
+
+With either EPG source, Plex will now laod the guide data:
+[[/images/plex/plex-04-dvr-setup-XML-04.png|Loading guide]]
+
+You can view the guide on the main dashboard screen right away.  It will fill in over time.
+
+Depending on the source for EPG, you will see "Powered by XMLTV":
+[[/images/plex/plex-04-dvr-setup-XML-05.png|Powered by XMLTV]]
+
+or "Powered by Gracenote®"
+[[/images/plex/plex-03-dvr-setup-ZIP-08.png|Powered by Gracenote®]]
+
+Once that is done, you might need to restart Plex so the telly tuner is not marked as dead.  _**Generally, when you make any changes to your telly configuration, it is safest to restart Plex.**_
+
+You're done! Enjoy using `telly`. :-)
+
+
