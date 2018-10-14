@@ -1,7 +1,7 @@
 # Configuration
-Here's an example configuration file. **You will need to create this file.**  It should be placed in `/etc/telly/telly.config.toml` or `$HOME/.telly/telly.config.toml` or `telly.config.toml` in the directory that telly is running from.
+Here's an example configuration file. **You will need to create this file.**  It should be placed in `/etc/telly/telly.config.toml` or `$HOME/.telly/telly.config.toml` or `telly.config.toml` in the CURRENT WORKING DIRECTORY.
 
-> NOTE "the directory telly is running from" is your CURRENT WORKING DIRECTORY.  For example, if telly and its config file file are in `/opt/telly/` and you run telly from your home directory, telly will not find its config file because it will be looking for it in your home directory.  If this makes little sense to you, use one of the other two locations OR cd into the directory where telly is located before running it from the command line.
+> NOTE For example, if telly and its config file file are in `/opt/telly/` and you run telly from your home directory, telly will not find its config file because it will be looking for it in your home directory.  If this makes little sense to you, use one of the other two locations OR cd into the directory where telly is located before running it from the command line.
 
 > ATTENTION Windows users: be sure that there isn’t a hidden extension on the file.  Telly can't read its config file if it's named something like `telly.config.toml.txt`.
 
@@ -9,7 +9,7 @@ You can retrieve this example config file from this wiki:
 ```bash
 curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.toml
 ```
-If you are running Windows, copy-pasting that URL into your web browser should download the file.
+If you are running Windows, copy-pasting that URL [only the URL] into your web browser should download the file.
 
 ```toml
 # THIS SECTION IS REQUIRED ########################################################################
@@ -42,7 +42,7 @@ If you are running Windows, copy-pasting that URL into your web browser should d
 # FFMpeg = true             # if this is uncommented, streams are buffered through ffmpeg; 
                             # ffmpeg must be installed and on your $PATH
                             # if you want to use this with Docker, be sure you use the correct docker image
-# if you DO NOT WANT TO USE FFMPEG leave this commented; DO NOT SET IT TO FALSE
+# if you DO NOT WANT TO USE FFMPEG leave this commented; DO NOT SET IT TO FALSE [Issue #185]
   
 # THIS SECTION IS REQUIRED ########################################################################
 [Log]
@@ -51,7 +51,8 @@ If you are running Windows, copy-pasting that URL into your web browser should d
 
 # THIS SECTION IS REQUIRED ########################################################################
 [Web]
-  Base-Address = "0.0.0.0:6077"   # Set this to the IP address of the machine telly runs on
+  Base-Address = "0.0.0.0:6077"   # Set this to the IP address of the machine telly runs on AS SEEN BY PLEX
+                                  # telly will be telling Plex to connect to URLs at this address.
   Listen-Address = "0.0.0.0:6077" # this can stay as-is
 
 # THIS SECTION IS OPTIONAL ========================================================================
