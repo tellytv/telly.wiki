@@ -46,7 +46,7 @@ pflag: help requested
 
 There are only a few flags, but the best practice is to leave all the configuration in the config file; everything config-related can and should be set via the config file [except, of course, the location of the config file].
 
-Step one is to create a config file.
+Step one is to create a [config file](https://github.com/tellytv/telly/wiki/Running-Telly%3A-Config-File).
 
 The default editor in ubuntu is `vi`.  `vi` is a very capable editor, but teaching it to you here is out of scope, so we'll use `nano`.  Let's first make sure that `nano` is installed:
 
