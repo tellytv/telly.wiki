@@ -13,8 +13,7 @@ To start, open a new terminal window.  You should be in your home directory, but
 ```
 Create a new directory and cd into it:
 ```bash
-➜  ~ mkdir telly-tutorial
-➜  ~ cd telly-tutorial
+➜  ~ mkdir telly-tutorial && cd telly-tutorial
 ```
 Download the latest release:
 ```bash
