@@ -12,6 +12,7 @@
 
 ## Running Telly ##
 - [[Overview|Running Telly: Overview]]
+- [[Unusual Configurations|Running Telly: Unusual Configurations]]
 
 ### Master Branch: 1.0 ###
 - [[Standalone|Running Telly: Standalone]]
