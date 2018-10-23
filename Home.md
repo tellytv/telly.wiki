@@ -12,6 +12,9 @@
 
 ## Running Telly ##
 - [[Overview|Running Telly: Overview]]
+- [[Standard Configuration|Running Telly: Standard Configuration]]
+- [[Unusual Configurations|Running Telly: Unusual Configurations]]
+
 ### Master Branch: 1.0 ###
 - [[Standalone|Running Telly: Standalone]]
     - [[Mac OS X|Standalone Walkthrough: Mac OS X]]
@@ -35,6 +38,7 @@
     - [[Linux|Docker Walkthrough: Linux with config file]]
     - [[Windows|Docker Walkthrough: Windows with config file]]
     - [[UNRAID|Docker Walkthrough: UNRAID with config file]]
+    - [[CloudBox|Docker Walkthrough: CloudBox with config file]]
     - [[NAS - Synology|Docker Walkthrough: Synology NAS with config file]]
     - [[NAS|Docker Walkthrough: NAS with config file]]
 - [[Filtering|Running Telly: Filtering]]
