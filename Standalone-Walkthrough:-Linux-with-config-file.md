@@ -1,5 +1,5 @@
 > ATTENTION:
-> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta3.  If you try to go through this walkthrough, but substitute some other version, it probably will not work.
+> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta4.  If you try to go through this walkthrough, but substitute some other version, it probably will not work.
 > If you're going through this walkthrough, you should perhaps copy-paste the commands below.  Do not substitute what you think may be the "latest version" here.
 
 Rather than describe the general case and leave it to you to figure out how it applies to your situation, we will walk through a very specific setup, watch the system work, and then discuss how you can change it to match your specific situation.
@@ -17,21 +17,21 @@ Create a new directory and cd into it:
 ```
 Download the latest release:
 ```bash
-➜  telly-tutorial curl -fLO https://github.com/tellytv/telly/releases/download/v1.1.0-Beta3/telly-1.1.0.2.linux-amd64.tar.gz
+➜  telly-tutorial curl -fLO https://github.com/tellytv/telly/releases/download/v1.1.0-Beta4/telly-1.1.0.3.linux-amd64.tar.gz
 ```
 Uncompress the archive and cd into the new directory:
 ```bash
-➜  telly-tutorial tar -xvf telly-1.1.0.2.linux-amd64.tar.gz
-x telly-1.1.0.2.linux-amd64/
-x telly-1.1.0.2.linux-amd64/LICENSE
-x telly-1.1.0.2.linux-amd64/NOTICE
-x telly-1.1.0.2.linux-amd64/telly
-➜  telly-tutorial cd telly-1.1.0.2.linux-amd64
-➜  telly-1.1.0.2.linux-amd64
+➜  telly-tutorial tar -xvf telly-1.1.0.3.linux-amd64.tar.gz
+x telly-1.1.0.3.linux-amd64/
+x telly-1.1.0.3.linux-amd64/LICENSE
+x telly-1.1.0.3.linux-amd64/NOTICE
+x telly-1.1.0.3.linux-amd64/telly
+➜  telly-tutorial cd telly-1.1.0.3.linux-amd64
+➜  telly-1.1.0.3.linux-amd64
 ```
 And run telly with the `-h` flag to show the help:
 ```bash
-➜  telly-1.1.0.2.linux-amd64 ./telly -h
+➜  telly-1.1.0.3.linux-amd64 ./telly -h
 Usage of ./telly:
   -c, --config.file string          Path to your config file. If not set, configuration is searched for in the current working directory, $HOME/.telly/ and /etc/telly/. If provided, it will override all other arguments and environment variables. $(TELLY_CONFIG_FILE)
       --log.level string            Only log messages with the given severity or above. Valid levels: [debug, info, warn, error, fatal] $(TELLY_LOG_LEVEL) (default "info")
@@ -40,7 +40,7 @@ Usage of ./telly:
   -b, --web.base-address string     The address to expose via discovery. Useful with reverse proxy $(TELLY_WEB_BASE_ADDRESS) (default "localhost:6077")
   -l, --web.listen-address string   Address to listen on for web interface and telemetry $(TELLY_WEB_LISTEN_ADDRESS) (default "localhost:6077")
 pflag: help requested
-➜  telly-1.1.0.2.darwin-amd64
+➜  telly-1.1.0.3.darwin-amd64
 ```
 > Note: telly will often produce more output than will be shown here; typically the material not shown here will be error messages that would only serve as clutter in this context.
 
@@ -51,14 +51,14 @@ Step one is to create a [config file](https://github.com/tellytv/telly/wiki/Runn
 The default editor in ubuntu is `vi`.  `vi` is a very capable editor, but teaching it to you here is out of scope, so we'll use `nano`.  Let's first make sure that `nano` is installed:
 
 ```bash
-➜  telly-1.1.0.2.linux-amd64 sudo apt install nano
+➜  telly-1.1.0.3.linux-amd64 sudo apt install nano
 ```
 
 Now download the example config file and open it in nano:
 
 ```bash
-➜  telly-1.1.0.2.linux-amd64 curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.toml
-➜  telly-1.1.0.2.linux-amd64 nano telly.config.toml
+➜  telly-1.1.0.3.linux-amd64 curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.toml
+➜  telly-1.1.0.3.linux-amd64 nano telly.config.toml
 ```
 
 [[/images/linux/shell-nano.png|file open in editor]]
@@ -70,7 +70,7 @@ Open a new terminal window and ssh into your server.
 We need the local IP address of your linux machine.  In your terminal, type `ifconfig | grep "inet "`:
 
 ```bash
-➜  telly-1.1.0.2.linux-amd64 ifconfig | grep "inet "
+➜  telly-1.1.0.3.linux-amd64 ifconfig | grep "inet "
         inet 172.18.0.254  netmask 255.255.0.0  broadcast 172.18.255.255
         inet 172.17.0.1  netmask 255.255.0.0  broadcast 172.17.255.255
         inet 138.201.53.143  netmask 255.255.255.255  broadcast 0.0.0.0
@@ -118,8 +118,8 @@ Save the file and go back to your terminal.  In nano, control-x to exit.  If you
 Run telly.  You should see something like this:
 
 ```
-➜  telly-1.1.0.2.linux-amd64 ./telly
-INFO[2018-08-30T20:34:02-05:00] telly is preparing to go live (version=1.1.0.2, branch=dev, revision=f1de7f04430f9f6d35ad7caf55d4d5360a1d681c)
+➜  telly-1.1.0.3.linux-amd64 ./telly
+INFO[2018-08-30T20:34:02-05:00] telly is preparing to go live (version=1.1.0.3, branch=dev, revision=f1de7f04430f9f6d35ad7caf55d4d5360a1d681c)
 INFO[2018-08-30T20:34:02-05:00] Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts
 INFO[2018-08-30T20:34:46-05:00] Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED
 INFO[2018-08-30T20:41:50-05:00] Loaded 9881 channels into the lineup from
@@ -150,7 +150,7 @@ curl -fL "YOUR_M3U_URL" | sed 's/ \(group-title=".*"\),/\n\1\n/' | egrep -i -e "
 
 Copy that over to your text editor, replace `YOUR_M3U_URL` with your M3U URL, and paste the whole thing into your terminal.  You should see something like this:
 ```
-➜  telly-1.1.0.2.linux-amd64 curl -fL "http://irislinks.net:83/get.php?username=USER&password=PASS&type=m3u_plus&output=ts" | sed 's/ \(group-title=".*"\),/\n\1\n/' | egrep -i -e "group-title" | sort | uniq
+➜  telly-1.1.0.3.linux-amd64 curl -fL "http://irislinks.net:83/get.php?username=USER&password=PASS&type=m3u_plus&output=ts" | sed 's/ \(group-title=".*"\),/\n\1\n/' | egrep -i -e "group-title" | sort | uniq
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100 2077k  100 2077k    0     0  45232      0  0:00:47  0:00:47 --:--:-- 43858
@@ -223,8 +223,8 @@ group-title="USA MOVIE NETWORKS" because this group name contains "MOVIE NETWORK
 Save the config file and run telly again:
 
 ```
-➜  telly-1.1.0.2.linux-amd64 ./telly
-INFO[2018-08-31T12:54:07-05:00] telly is preparing to go live (version=1.1.0.2, branch=dev, revision=f1de7f04430f9f6d35ad7caf55d4d5360a1d681c)
+➜  telly-1.1.0.3.linux-amd64 ./telly
+INFO[2018-08-31T12:54:07-05:00] telly is preparing to go live (version=1.1.0.3, branch=dev, revision=f1de7f04430f9f6d35ad7caf55d4d5360a1d681c)
 INFO[2018-08-31T12:54:07-05:00] Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts
 INFO[2018-08-31T12:54:08-05:00] Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED
 INFO[2018-08-31T12:54:29-05:00] Loaded 126 channels into the lineup from
