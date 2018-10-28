@@ -1,11 +1,24 @@
 Once `telly` is running, you can add it to Plex. **Plex Live requires Plex Pass at the time of writing**
 
+Overview:
+1. Add the virtual tuner to Plex.
+
+2. Configure EPG [Electronic Program Guide]; your choices are:
+
+2a. Plex' built-in guide
+
+2b. XMLTV guide
+
+You will find details on both EPG sources below.
+
+# Add the virtual tuner to Plex
+
 Navigate to `app.plex.tv` and make sure you're logged in. Go to Settings -> Server -> Live TV & DVR
 
 [[/images/plex/plex-00-add-dvr.png|add dvr]]
 
 
-Click 'SET UP PLEX DVR'. The virtual DVR should show up automatically.  If it doesn't, click "Don't see your HDHomeRun device..." to add it manually - input `THE_IP_WHERE_TELLY_IS:6077` (or whatever port you're using)
+Click 'SET UP PLEX DVR'. The virtual tuner should show up automatically.  If it doesn't, click "Don't see your HDHomeRun device..." to add it manually - input `THE_IP_WHERE_TELLY_IS:6077` (or whatever port you're using)
 
 [[/images/plex/plex-01-dvr-address.png|dvr address]]
 
@@ -15,6 +28,7 @@ Select the country in the bottom left and ensure Plex has found the channels. De
 
 [[/images/plex/plex-02-dvr-setup-01.png|dvr channels]]
 
+# Configure EPG
 
 For EPG, you have a two options.  Plex' built-in EPG and XMLTV EPG.
 
@@ -22,7 +36,7 @@ For EPG, you have a two options.  Plex' built-in EPG and XMLTV EPG.
 
 If you want to use Plex' built-in EPG, all your channels have to be in the same geo area, because you will have to choose a Post/ZIP code and a TV provider.
 
-To be clear, if you are in the US and your channel list contains channels from, say, the UK and the US, you CANNOT use Plex' built-in EPG, as there is no US TV provider that carries Channel 4 or BBC One or Sky Sports or the like.
+To be clear, if you are in the US and your channel list contains channels from, say, the UK and the US, you CANNOT use Plex' built-in EPG, as there is no US TV provider that carries Channel 4, BBC One, Sky Sports or the like.
 
 Enter your Post/ZIP code and click "Continue":
 
@@ -39,7 +53,7 @@ Choose a provider that matches your channel list most closely and click "Continu
 [[/images/plex/plex-03-dvr-setup-ZIP-04.png|TV provider]]
 
 
-Plex shows your channels and its best guess as to the corresponding EPG channel.  You'll note that in this case all three are totally wrong.  Channels it couldn't auto-match are unchecked by default.
+Plex shows your channels and its best guess as to the corresponding EPG channel.  You'll note that in this case all three are totally wrong.  Channels Plex couldn't even come up with a guess for are unchecked by default.
 
 [[/images/plex/plex-03-dvr-setup-ZIP-05.png|Matching 01]]
 
@@ -52,7 +66,7 @@ This is probably going to be a long irksome process.
 
 Be diligent.  If you assign the same EPG to two channels, Plex will throw an error to that effect when you try to continue but it will not identify the duplicate.
 
-This situation can be helped by setting channel numbers in your M3U to match an existing TV provider like DirectTV Minneapolis or what have you.
+This situation can be helped by setting channel numbers in your M3U to match an existing TV provider like DirectTV Minneapolis or whatever.
 
 Once all the channels are matched correctly, click "Continue":
 
@@ -62,7 +76,7 @@ Once all the channels are matched correctly, click "Continue":
 ## XMLTV EPG
 
 You may have an XMLTV EPG source.  This source could be:
-* telly itself [version 1.1 and above publish EPG]
+* telly itself [version 1.1 and up publish EPG]
 * a website like iptv-epg.com
 * your iptv provider
 * something else entirely
