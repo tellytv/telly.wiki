@@ -1,4 +1,4 @@
-Once `telly` is running, you can add it to Plex. **Plex Live requires Plex Pass at the time of writing**
+Once `telly` is running, you can add it to Plex. **Plex Live TV/DVR requires Plex Pass at the time of writing**
 
 Overview:
 1. Add the virtual tuner to Plex.
@@ -18,7 +18,7 @@ Navigate to `app.plex.tv` and make sure you're logged in. Go to Settings -> Serv
 [[/images/plex/plex-00-add-dvr.png|add dvr]]
 
 
-Click 'SET UP PLEX DVR'. The virtual tuner should show up automatically.  If it doesn't, click "Don't see your HDHomeRun device..." to add it manually - input `THE_IP_WHERE_TELLY_IS:6077` (or whatever port you're using)
+Click 'SET UP PLEX DVR'. The virtual tuner should show up automatically.  If it doesn't, click "Don't see your HDHomeRun device..." to add it manually - enter `TELLY_IP:TELLY_PORT`
 
 [[/images/plex/plex-01-dvr-address.png|dvr address]]
 
