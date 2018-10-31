@@ -79,4 +79,4 @@ telly:
 
 This tag is the unsupported alpha build of telly-TNG; the version with the web UI config.
 
-This version is unsupported.  If you ware unwilling to accept a significant chance of breakage, you should not be running this tag.  For that reason, there are no examples here.
+This version is unsupported.  If you are unwilling to accept a significant chance of breakage, you should not be running this tag.  For that reason, there are no examples here.
