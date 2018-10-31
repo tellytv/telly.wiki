@@ -14,6 +14,7 @@
 - [[Overview|Running Telly: Overview]]
 - [[Standard Configuration|Running Telly: Standard Configuration]]
 - [[Unusual Configurations|Running Telly: Unusual Configurations]]
+- [[Windows Service|Running Telly: Windows Service]]
 
 ### Master Branch: 1.0 ###
 - [[Standalone|Running Telly: Standalone]]
