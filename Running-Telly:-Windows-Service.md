@@ -1,6 +1,4 @@
-You may wish to run Telly as a Windows service.  ALANMAN on the Discord has reported success using NSSM for this purpose, with the following caveat:
-
-```make sure you have the service run as the a local account (not sure why it wouldn't work as system account for me)```
+You may wish to run Telly as a Windows service.  ALANMAN on the Discord has reported success using NSSM for this purpose, noting that in his case running the service as a local account worked and running it as a system account did not.
 
 [NSSM - the Non-Sucking Service Manager](https://nssm.cc)
 
