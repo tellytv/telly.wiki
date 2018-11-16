@@ -30,11 +30,11 @@ That IP address is the IP address you specified as the "Base address" in the con
 
 When Plex tunes to a channel, it makes a request to that URL.  Telly then responds in one of two ways:
 
-If FFMpeg is DISABLED, telly just redirects Plex's request to the provider stream as supplied in the M3U file.  Plex follows the redirect and presumably displays the stream.  Telly isn't involved after that point.
+If ffmpeg is DISABLED, telly just redirects Plex's request to the provider stream as supplied in the M3U file.  Plex follows the redirect and presumably displays the stream.  Telly isn't involved after that point.
 
-If FFMpeg is ENABLED, telly connects to the provider's stream and runs it through FFMpeg on the way back to Plex; this allows telly to buffer the stream to even out network hiccups as well as ensure that the stream being provided to Plex is in a Plex-compatible format.  In this situation, telly is in the line throughout the playback of the stream.
+If ffmpeg is ENABLED, telly connects to the provider's stream and runs it through ffmpeg on the way back to Plex; this allows telly to buffer the stream to even out network hiccups as well as ensure that the stream being provided to Plex is in a Plex-compatible format.  In this situation, telly is in the line throughout the playback of the stream.
 
-You can review and may be able to diagnose problems here using curl.  Here are some transcripts showing successful runs in both cases.
+You can review and may be able to diagnose problems here using curl.  Here are some transcripts showing successful runs in both cases.  You can try these same things and compare your results.
 
 For both of these cases, I set up a filter that allowed one group of 303 channels into the lineup.  I turned the log level up to debug and ran telly.  In a second ssh session, I used curl to retrieve one channel [ABC in the JSON extract above].  I let it run for a little bit and then hit control-C in the second terminal to end the stream request.
 
@@ -53,7 +53,7 @@ time="2018-11-16T20:17:47Z" level=info msg="Loading XMLTV from http://irislinks.
 time="2018-11-16T20:17:59Z" level=debug msg="track.Tags map[tvg-id:btsport1.uk tvg-name:VIP BT Sports 1 HD tvg-logo:http://picon.helixhosting.ninja/30926.png group-title:UK VIP HD/FHD]"
 time="2018-11-16T20:17:59Z" level=debug msg="Checking if filter (USA ENTERTAINMENT) matches string UK VIP HD/FHD"
 
-** 7522 lines just like the previous two redacted **
+** 7522 lines doing 3761 channel checks just like the previous one redacted **
 
 time="2018-11-16T20:17:59Z" level=debug msg="These channels (303) passed the filter and successfully parsed: A&E, A&E low bandwith, ABC, ABC West, TRUNCATED FOR SPACE"
 time="2018-11-16T20:17:59Z" level=debug msg="These channels (3459) did NOT pass the filter: VIP BT Sports 1 HD, VIP BT Sports 1 FHD, VIP BT Sports 2 HD, TRUNCATED FOR SPACE"
@@ -156,7 +156,7 @@ plex@dara:~$ curl -fLv -o output.ts http://192.168.1.7:6077/auto/v10002
 plex@dara:~$
 ```
 
-You can see there that telly issues a redirect to the Iris stream URL and the client [curl in this case] follows the redirects until the video data starts coming in.
+You can see there that telly issues a redirect to the Iris stream URL from the M3U and the client [curl in this case] follows that redirect [and a second done by Iris] until the video data starts coming in.
 
 If there were a problem getting to the redirected URL it would show up there.  Perhaps an authentication error or something else.
 
@@ -233,7 +233,7 @@ time="2018-11-16T20:08:37Z" level=info msg="Stopped streaming 10002"
 
 ** I'd cancelled the stream here **
 ```
-You can see there that telly itself makes the request to the provider stream URL and runs it through ffmpeg on the way out.
+You can see there that telly itself makes the request to the provider stream URL and runs it through ffmpeg, converting to h264/aac on the way out.  That "broken pipe" is when I cancelled in the other terminal.
 
 Second terminal output:
 ```
