@@ -16,6 +16,7 @@
 - [[Standard Configuration|Running Telly: Standard Configuration]]
 - [[Unusual Configurations|Running Telly: Unusual Configurations]]
 - [[Windows Service|Running Telly: Windows Service]]
+- [[Channel number limit|Running Telly: Channel number limit]]
 
 ### Master Branch: 1.0 ###
 - [[Standalone|Running Telly: Standalone]]
