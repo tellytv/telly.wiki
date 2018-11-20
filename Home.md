@@ -10,13 +10,13 @@
 - [[Dependencies|Install: Dependencies]]
 - [[Telly|Install: Telly]]
 - [[Video - Linux setup|Video: Telly-Linux]]
+- [[Channel number limit|Channel number limit]]
 
 ## Running Telly ##
 - [[Overview|Running Telly: Overview]]
 - [[Standard Configuration|Running Telly: Standard Configuration]]
 - [[Unusual Configurations|Running Telly: Unusual Configurations]]
 - [[Windows Service|Running Telly: Windows Service]]
-- [[Channel number limit|Running Telly: Channel number limit]]
 
 ### Master Branch: 1.0 ###
 - [[Standalone|Running Telly: Standalone]]
