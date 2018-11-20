@@ -15,6 +15,12 @@ It's just a text file.
 
 ### telly filtering
 
+[[Filtering|Running Telly: Filtering]]
+
 ### bouquet editing at provider
 
 ### scripting
+
+https://github.com/jjssoftware/m3u-epg-editor
+https://github.com/chazlarson/autotelly
+https://github.com/haxcop/AutomatedHMS
