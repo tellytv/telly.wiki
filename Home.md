@@ -9,6 +9,7 @@
 ## Install ##
 - [[Dependencies|Install: Dependencies]]
 - [[Telly|Install: Telly]]
+- [[Video - Linux setup|Video: Telly-Linux]]
 
 ## Running Telly ##
 - [[Overview|Running Telly: Overview]]
