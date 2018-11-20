@@ -10,6 +10,7 @@
 - [[Dependencies|Install: Dependencies]]
 - [[Telly|Install: Telly]]
 - [[Video - Linux setup|Video: Telly-Linux]]
+- [[Channel number limit|Channel number limit]]
 
 ## Running Telly ##
 - [[Overview|Running Telly: Overview]]
