@@ -1,6 +1,8 @@
 Plex has a limit of 420 channels on a tuner, above which it starts to behave badly.  If you start telly with a channel list that exceeds 420 channels, telly will quit rather than take the chance of bad behavior.
 
-Of course, most IPTV accounts come with far more than 420 channels, which means you need to prune your channel list somehow.
+Of course, most IPTV accounts come with far more than 420 channels, which means you need to prune your channel list somehow for telly 1.0 and 1.1.
+
+Telly 1.5 avoids this by requiring you to add channels to a lineup rather than filtering them out.  It reads your video providers' list of channels and then you add them one by one to a lineup.
 
 There are a variety of ways to do this, some free, some paid.  Inclusion here should not be interpreted as an endorsement.
 
