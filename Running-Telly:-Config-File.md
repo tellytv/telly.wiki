@@ -1,7 +1,7 @@
 # Configuration
 Here's an example configuration file. **You will need to create this file.**  It should be placed in `/etc/telly/telly.config.toml` or `$HOME/.telly/telly.config.toml` or `telly.config.toml` in the CURRENT WORKING DIRECTORY.
 
-> NOTE For example, if telly and its config file file are in `/opt/telly/` and you run telly from your home directory, telly will not find its config file because it will be looking for it in your home directory.  If this makes little sense to you, use one of the other two locations OR cd into the directory where telly is located before running it from the command line.
+> NOTE For example, if telly and its config file file are in `/opt/telly/` and you run telly from your home directory, telly will not find its config file because it will be looking for it in your home directory.  If this makes little sense to you, use one of the other two locations OR cd into the directory where telly is located before running `telly` from the command line.
 
 > ATTENTION Windows users: be sure that there isn’t a hidden extension on the file.  Telly can't read its config file if it's named something like `telly.config.toml.txt`.
 
@@ -113,3 +113,12 @@ If you are running Windows, copy-pasting that URL [only the URL] into your web b
 # END TELLY CONFIG  ###############################################################################
 ```
 ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) You only need one source; the ones you are not using should be commented out or deleted.![#f03c15](https://placehold.it/15/f03c15/000000?text=+)  The name and filter-related keys can be used with any of the sources.
+
+Most testing and deployments use the TOML format for the config file.  The config file can also be in JSON, YAML, HCL, and Java Properties formats if required.  These alternate formats receive very little testing compared to TOML, so if at all possible stick to TOML.  
+You can retrieve this example config file, auto-converted into these formats, from this wiki:
+```bash
+curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.json
+curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.yaml
+curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.hcl
+curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.properties
+```
