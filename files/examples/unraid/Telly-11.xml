@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container version="2">
-  <Name>telly</Name>
+  <Name>telly-dev</Name>
   <Repository>tellytv/telly:dev</Repository>
   <Registry>https://hub.docker.com/r/tellytv/telly/~/dockerfile/</Registry>
   <Network>bridge</Network>
@@ -8,7 +8,7 @@
   <Privileged>false</Privileged>
   <Support>https://hub.docker.com/r/tellytv/telly/</Support>
   <Project>https://github.com/tellytv/telly</Project>
-  <Overview>[b]Converted By Community Applications[/b]</Overview>
+  <Overview>Sourced from telly github wiki; created by @Porkie on the telly discord</Overview>
   <Category/>
   <WebUI>http://[IP]:[PORT:6077]</WebUI>
   <TemplateURL/>
@@ -18,7 +18,7 @@
   <DateInstalled>1535050413</DateInstalled>
   <DonateText/>
   <DonateLink/>
-  <Description>[b]Converted By Community Applications[/b]</Description>
+  <Description>Running the dev branch of telly, without ffmpeg available</Description>
   <Networking>
     <Mode>bridge</Mode>
     <Publish>
