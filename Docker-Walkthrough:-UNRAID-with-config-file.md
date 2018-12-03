@@ -6,11 +6,19 @@ Place that file in `/tower/flash/config/plugins/dockerman/templates-user`
 
 Download an [example config file].
 
-Place that config file into the folder you configured as `/etc/telly`; the default location is `/mnt/user/appdata/telly/`.
+Place that config file into the folder you plan to use as the telly docker's `appdata` folder; the default location is `/mnt/user/appdata/telly/` and is mapped to `/etc/telly` in the docker setup.  Within the docker, telly will look for `/etc/telly/telly.config.toml` and will not start if this file is not found.
 
-Edit the config as required; see one of the platform-specific walkthroughs for details.
+Edit the [config file](https://github.com/tellytv/telly/wiki/Running-Telly%3A-Config-File) as required for IPTV provider and filter; see one of the platform-specific walkthroughs for details.
 
 Add a new docker using the template you just installed.
+
+1. Go to the docker tab in unraid
+1. Click the add container button. There is a drop down box at the top of that page called Template; the telly template will be in that list [`telly-dev-ffmpeg` if you downloaded the template from the link above].
+
+If the template doesn't appear in the dropdown verify that you've put it in the correct directory and it is named `Telly-11-ffmpeg.xml`.
+
+There's not a lot to configure; the default values should be good except for maybe timezone.
+
 
 [[/images/unraid/unraid-settings-11.png|UNRAID config screen]]
 
