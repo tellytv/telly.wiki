@@ -22,9 +22,9 @@ Click 'SET UP PLEX DVR'. The virtual tuner should show up automatically.  If it 
 
 [[/images/plex/plex-01-dvr-address.png|dvr address]]
 
-Plex will find your device (in some cases it continues to load but the continue button becomes orange, i.e. clickable. Click it).
+Plex will find your device (in some cases it continues to load but the "CONTINUE" button becomes orange, i.e. clickable. Click it).
 
-Select the country in the bottom left and ensure Plex has found the channels. Depending on the version of `telly` you are using, the channels may start at 10000. Proceed.
+Select the country in the bottom left and ensure Plex has found the channels. Depending on the version of `telly` and how you have it configured, the channels may start at 10000. Click "CONTINUE".
 
 [[/images/plex/plex-02-dvr-setup-01.png|dvr channels]]
 
@@ -38,7 +38,7 @@ If you want to use Plex' built-in EPG, all your channels have to be in the same 
 
 To be clear, if you are in the US and your channel list contains channels from, say, the UK and the US, you CANNOT use Plex' built-in EPG, as there is no US TV provider that carries Channel 4, BBC One, Sky Sports or the like.
 
-Enter your Post/ZIP code and click "Continue":
+Enter your Post/ZIP code and click "CONTINUE":
 
 [[/images/plex/plex-03-dvr-setup-ZIP-02.png|Entering ZIP]]
 
@@ -48,7 +48,7 @@ Telly will search for TV providers in your area:
 [[/images/plex/plex-03-dvr-setup-ZIP-03.png|Waiting]]
 
 
-Choose a provider that matches your channel list most closely and click "Continue":
+Choose a provider that matches your channel list most closely and click "CONTINUE":
 
 [[/images/plex/plex-03-dvr-setup-ZIP-04.png|TV provider]]
 
@@ -64,11 +64,11 @@ You'll need to choose the correct EPG channel for any that matched incorrectly o
 
 This is probably going to be a long irksome process.
 
-Be diligent.  If you assign the same EPG to two channels, Plex will throw an error to that effect when you try to continue but it will not identify the duplicate.
+Be diligent and take it slow.  If you assign the same EPG to two channels, Plex will throw an error to that effect when you try to continue but it will not identify the duplicate.
 
 This situation can be helped by setting channel numbers in your M3U to match an existing TV provider like DirectTV Minneapolis or whatever.
 
-Once all the channels are matched correctly, click "Continue":
+Once all the channels are matched correctly, click "CONTINUE":
 
 [[/images/plex/plex-03-dvr-setup-ZIP-07.png|Matching done]]
 
@@ -86,23 +86,23 @@ In the initial EPG setup, click that orange text "Have an XMLTV guide..."
 [[/images/plex/plex-03-dvr-setup-ZIP-01.png|EPG start]]
 
 
-Enter the source for your EPG.  This can be an URL or a file path.  Click "Continue":
+Enter the source for your EPG.  This can be an URL or a file path.  Click "CONTINUE":
 
 [[/images/plex/plex-04-dvr-setup-XML-01.png|entered URL]]
 
 
-Plex will load the channels:
+Plex will load the channels...
 
 [[/images/plex/plex-04-dvr-setup-XML-02.png|Loading]]
 
 
-And then present you with a list.  You may have to do the same matching here as described above.  In this case, I'm using telly-supplied EPG, so the channels automatically match.  Click "Continue":
+...and then present you with a list.  You may have to do the same matching here as described above.  In this case, I'm using telly-supplied EPG, so the channels automatically match.  Click "CONTINUE":
 
 [[/images/plex/plex-04-dvr-setup-XML-03.png|channels]]
 
 ## Guide
 
-With either EPG source, Plex will now load the guide data.  Click "View Guide":
+With either EPG source, Plex will now load the guide data.  Click "VIEW GUIDE":
 
 [[/images/plex/plex-04-dvr-setup-XML-04.png|Loading guide]]
 
