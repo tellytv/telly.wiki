@@ -30,7 +30,7 @@ Select the country in the bottom left and ensure Plex has found the channels. De
 
 # Configure EPG
 
-For EPG, you have a two options.  Plex' built-in EPG and XMLTV EPG.
+For EPG, you have two options.  Plex' built-in EPG and XMLTV EPG.
 
 ## Plex' built-in EPG
 
