@@ -2,12 +2,13 @@ First, you'll need to create a config file.
 
 For this, go through the Docker walkthrough for your computer [Mac/Linux/Windows].  When you're finished with that you will have the config file you need.  You can stop telly on your laptop by pressing cntl-c.
 
-[Mac OS X](https://github.com/tellytv/telly/wiki/Docker-Walkthrough%3A-Mac-OS-X-with-config-file)
+[Mac OS X Docker 1.1 walkthrough](https://github.com/tellytv/telly/wiki/Docker-Walkthrough%3A-Mac-OS-X-with-config-file)
 
-[Linux](https://github.com/tellytv/telly/wiki/Docker-Walkthrough%3A-Linux-with-config-file)
+[Linux Docker 1.1 walkthrough](https://github.com/tellytv/telly/wiki/Docker-Walkthrough%3A-Linux-with-config-file)
 
 For Windows, you can use the standalone walkthrough, as the config file is the same with or without Docker.
 
+[Windows standalone 1.1 walkthrough](https://github.com/tellytv/telly/wiki/Standalone-Walkthrough%3A-Windows-with-config-file)
 
 Copy that config file into `docker/telly` on your Synology.
 
