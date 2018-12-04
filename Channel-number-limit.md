@@ -20,7 +20,7 @@ Both of these provide an URL to retrieve the edited m3u, or you can retrieve and
 
 ### standalone editing programs
 
-There are many programs that allow one to edit m3u playlists; it seems most are for Windows.
+A web search turns up many programs that allow one to edit m3u playlists; it seems most are for Windows.
 
 ### hand-editing
 
@@ -43,4 +43,3 @@ There are lots of [m3u editing projects](https://github.com/search?utf8=✓&q=m3
 One that's been used a lot in the telly community is [m3u-epg-editor](https://github.com/jjssoftware/m3u-epg-editor).
 
 [haxcop](https://github.com/haxcop/AutomatedHMS) and [chazlarson](https://github.com/chazlarson/autotelly) have published wrapper scripts for m3u-epg-editor.
-
