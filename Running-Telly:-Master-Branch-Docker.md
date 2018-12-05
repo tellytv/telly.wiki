@@ -1,5 +1,3 @@
-## Master branch
-
 ## docker run
 
 ```
@@ -32,3 +30,12 @@ telly:
   command: -base=telly:6077
   restart: unless-stopped
 ```
+
+# Walkthroughs
+
+- [[Docker|Running Telly: Docker]]
+    - [[Mac OS X|Docker Walkthrough: Mac OS X]]
+    - [[Linux|Docker Walkthrough: Linux]]
+    - [[Windows|Docker Walkthrough: Windows]]
+    - [[UNRAID|Docker Walkthrough: UNRAID]]
+    - [[NAS|Docker Walkthrough: NAS]]
