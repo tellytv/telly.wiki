@@ -1,7 +1,8 @@
 ## [[Home]] ##
 
 ## Basics ##
-1. [[Introduction|Basics: Introduction]]
+- [[Introduction|Basics: Introduction]]
+- [[Versions of telly|Basics: Versions]]
 
 ## Prerequisites ##
 - [[Prerequisites|Prerequisites: Presumptions]]
