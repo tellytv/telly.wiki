@@ -36,7 +36,7 @@ telly.config.toml
 ```
 is referring to this version of telly.
 
-# 1.5, the dev branch. The current version is an unsupported alpha.
+# 1.5, the database-and-api branch. The current version is an unsupported alpha.
 
 This version of telly adds:
 - web interface
