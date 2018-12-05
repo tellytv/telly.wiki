@@ -44,3 +44,11 @@ INFO[2018-08-24T18:03:44-05:00] telly is live and on the air!
 INFO[2018-08-24T18:03:44-05:00] Broadcasting from http://1.2.3.4:6077/
 INFO[2018-08-24T18:03:44-05:00] EPG URL: http://1.2.3.4:6077/epg.xml
 ```
+
+# Walkthroughs
+
+- [[Standalone|Running Telly: Standalone with config file]]
+    - [[Mac OS X|Standalone Walkthrough: Mac OS X with config file]]
+    - [[Linux|Standalone Walkthrough: Linux with config file]]
+    - [[Windows|Standalone Walkthrough: Windows with config file]]
+    - [[NAS|Standalone Walkthrough: NAS with config file]]
