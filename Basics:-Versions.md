@@ -4,9 +4,15 @@ You will find documentation for the first two versions in this wiki under these 
 
 # 1.0, the master branch.
 
-This is the "original" style telly, which is configured on the command line with flags.  The current version is 1.0.3.
+This is the "original" style telly, which is configured on the command line with flags.  It has no web UI.  The current version is 1.0.3.
 
 Your channel list is configured with a filter.
+
+Any documentation that refers to running telly like this:
+```
+./telly --iptv.playlist=<IPTV_M3U_URL>
+```
+is referring to this version of telly.
 
 # 1.1, the dev branch. The current version is 1.1.0.3.
 
@@ -20,7 +26,15 @@ This version of telly adds:
 - FFMPEG stream processing to smooth buffering and improve Plex compatibility
 - stability
 
+This version has no web UI.
+
 Channel list is still configured with a filter.
+
+Any documentation that refers to a file called:
+```
+telly.config.toml
+```
+is referring to this version of telly.
 
 # 1.5, the dev branch. The current version is an unsupported alpha.
 
