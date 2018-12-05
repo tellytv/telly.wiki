@@ -20,12 +20,12 @@
 - [[Windows Service|Running Telly: Windows Service]]
 
 ### Master Branch: 1.0 ###
-- [[Standalone|Running Telly: Standalone]]
+- [[Standalone|Running Telly: Master Branch Standalone]]
     - [[Mac OS X|Standalone Walkthrough: Mac OS X]]
     - [[Linux|Standalone Walkthrough: Linux]]
     - [[Windows|Standalone Walkthrough: Windows]]
     - [[NAS|Standalone Walkthrough: NAS]]
-- [[Docker|Running Telly: Docker]]
+- [[Docker|Running Telly: Master Branch Docker]]
     - [[Mac OS X|Docker Walkthrough: Mac OS X]]
     - [[Linux|Docker Walkthrough: Linux]]
     - [[Windows|Docker Walkthrough: Windows]]
