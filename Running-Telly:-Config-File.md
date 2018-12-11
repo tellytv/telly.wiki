@@ -103,6 +103,7 @@ If you are running Windows, copy-pasting that URL [only the URL] into your web b
                             # If you change it to "NAMEOFPROVIDER" telly's reaction will be
                             # "I don't recognize a provider called 'NAMEOFPROVIDER'."
   M3U = "http://myprovider.com/playlist.m3u"  # These can be either URLs or fully-qualified paths.
+                            # This needs to be an M3Uplus file
   EPG = "http://myprovider.com/epg.xml"
   # THE FOLLOWING KEYS ARE OPTIONAL IN THEORY, REQUIRED IN PRACTICE
   Filter = "Sports|Premium Movies|United States.*|USA"
