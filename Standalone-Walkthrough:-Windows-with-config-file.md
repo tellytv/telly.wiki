@@ -126,9 +126,11 @@ That `10.211.55.23` is the value we need [yours will be different].  Change the 
 
 Next, configure a source.  There are two options:
 1. A known named source, which as of this writing is one of: "Vaders", "area51", "Iris", OR "IPTV-EPG"
-1. Any source that provides an M3U URL [or file] and maybe an EPG XML URL [or file].
+1. Any source that provides an M3UPLUS URL [or file] and maybe an EPG XML URL [or file].
 
-For purposes of this tutorial, I'll use an Iris account, but I'll configure it as a custom account since I'm expecting that everyone reading this has an iptv account that provides M3U and EPG links.
+For purposes of this tutorial, I'll use an Iris account, but I'll configure it as a custom account since I'm expecting that everyone reading this has an iptv account that provides M3UPLUS and EPG links.
+
+**Make sure that you are using an M3UPLUS file or link, not an M3U.**
 
 Delete all the Source blocks EXCEPT for the "Custom" source, and enter your M3U and EPG URLs.  Comment out the four filter-related lines:
 
