@@ -4,6 +4,8 @@ You will need:
 
 ### A source for your M3U [channel playlist] file.
 
+You should use an "m3uplus" file, not an "m3u" file.
+
 Typically this will be an iptv provider like Vaders or Area51 or Iris.  They vary somewhat, but typically you'll get a username/password and a URL from which to download your M3U file.
 
 There are free sources of iptv M3U files, and they should work as well.
