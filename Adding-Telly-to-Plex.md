@@ -81,6 +81,10 @@ You may have an XMLTV EPG source.  This source could be:
 * your iptv provider
 * something else entirely
 
+If you're using XMLTV EPG, its is *STRONGLY RECOMMENDED* that you use telly's own EPG.  If you do so, the EPG will contain only those channels that are in your lineup, and in all likelihood all the channels will automatically match.  Channels that don't automatic have no EPG and probably won't work with Plex anyway.
+
+If you use any other XML EPG, you'll *most likely* have to match all the channels manually as above.
+
 In the initial EPG setup, click that orange text "Have an XMLTV guide..."
 
 [[/images/plex/plex-03-dvr-setup-ZIP-01.png|EPG start]]
