@@ -1,4 +1,4 @@
-If Plex reports an error about "unable to tune channels", it's often one of a few problems.
+If Plex reports an error about "unable to tune channels", it's often one of a small number of problems.
 
 When Plex tunes a channel, what happens in the usual case [FFMpeg buffering *NOT* enabled] is that Plex loads the telly URL for the channel [something like `http://192.168.1.10:6077/auto/v10000`], then telly redirects Plex to the provider's stream URL [`http://vapi.vaders.tv/play/40663.ts?token=BLAHBLAHBLAH`].  After this, telly is no longer involved.  Plex attempts to retrieve the video data and play it.  Failures to tune usually mean one of two things:
 
