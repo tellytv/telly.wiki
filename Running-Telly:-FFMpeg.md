@@ -4,19 +4,19 @@
                             # if you want to use this with Docker, be sure you use the correct docker image
 ```
 
-#What's FFMpeg?
+# What's FFMpeg?
 
 [FFMpeg.org](https://ffmpeg.org)
 
 "A complete, cross-platform solution to record, convert and stream audio and video."
 
-#What does turning it on do?
+# Why would I turn it on?
 
 Normally, Telly just redirects Plex to the provider stream.  If this stream is incompatible with Plex, or if network problems occur, Plex can give you that dreaded "Failure to tune" error.
 
-With FFMpeg enabled, Telly will retrieve the stream and run it through FFMpeg on the way to Plex to convert it into a format known compatible with Plex.  It can also smooth out network buffering.
+With FFMpeg enabled, Telly will retrieve the stream and run it through FFMpeg on the way to Plex to convert it into a format known compatible with Plex.  It can also smooth out network hiccups by providing a small buffer.
 
-#What do I have to do to turn FFMpeg on?
+# What do I have to do to turn FFMpeg on?
 
 First, install FFMpeg and ensure it is in your system path.
 
