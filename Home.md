@@ -18,6 +18,7 @@
 - [[Standard Configuration|Running Telly: Standard Configuration]]
 - [[Unusual Configurations|Running Telly: Unusual Configurations]]
 - [[Windows Service|Running Telly: Windows Service]]
+- [[Linux Autostart|Running Telly: Autostart on Linux systems]]
 
 ### Master Branch: 1.0 ###
 - [[Standalone|Running Telly: Master Branch Standalone]]
