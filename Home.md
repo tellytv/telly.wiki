@@ -61,6 +61,7 @@
 ## Troubleshooting ##
 - [[FAQ]]
 - [[Logs]]
+- [[File encoding - 1.1]]
 
 ## Community ##
 - [Discord](https://discord.gg/bnNC8qX)
