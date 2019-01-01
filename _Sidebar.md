@@ -62,6 +62,7 @@
 - [[FAQ]]
 - [[Logs]]
 - [[Connection issues - 1.1]]
+- [[File encoding - 1.1]]
 
 ## Community ##
 - [Discord](https://discord.gg/bnNC8qX)
