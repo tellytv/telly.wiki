@@ -61,6 +61,7 @@
 ## Troubleshooting ##
 - [[FAQ]]
 - [[Logs]]
+- [[Connection issues - 1.1]]
 - [[File encoding - 1.1]]
 
 ## Community ##
