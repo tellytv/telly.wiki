@@ -1,8 +1,10 @@
 It seems that telly [or some dependency] doesn't like "UTF-8 with BOM" encoding:
 
-New copy of problem' M3U:
+New copy of problem M3U:
 ```
 > cp ~/Downloads/tv-3.m3u tv.m3u
+ ↵ 127  file tv.m3u
+tv.m3u: M3U playlist text, UTF-8 Unicode (with BOM) text, with CRLF line terminators
 ```
 Run telly:
 ```
@@ -21,6 +23,8 @@ Strip BOM from text file:
 ```
 > dos2unix tv.m3u
 dos2unix: converting file tv.m3u to Unix format...
+> file tv.m3u
+tv.m3u: M3U playlist text, UTF-8 Unicode text
 ```
 And try telly again:
 ```
