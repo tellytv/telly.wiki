@@ -1,4 +1,4 @@
-1. IPTV account
+1. [IPTV account](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex)
 1. Plex Media Server with Plex Pass [LiveTV and DVR are currently Plex Pass features]
 1. Basic familiarity with using command line apps.
 1. If you're planning to run it using Docker, a basic understanding of how Docker works.
