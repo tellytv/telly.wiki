@@ -6,7 +6,7 @@
 
 ## Prerequisites ##
 - [[Prerequisites|Prerequisites: Presumptions]]
-- [[IPTV|Prerequisites: IPTV Account]]
+- [[IPTV requirements|Prerequisites: IPTV Account]]
 
 ## Install ##
 - [[Dependencies|Install: Dependencies]]
