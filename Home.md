@@ -65,6 +65,9 @@
 - [[Connection issues - 1.1]]
 - [[File encoding - 1.1]]
 
+## Development ##
+- [[Build]]
+
 ## Community ##
 - [Discord](https://discord.gg/bnNC8qX)
 
