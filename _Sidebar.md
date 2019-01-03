@@ -64,6 +64,7 @@
 - [[Logs]]
 - [[Connection issues - 1.1]]
 - [[File encoding - 1.1]]
+- [[No channels - 1.1]]
 
 ## Development ##
 - [[Build]]
