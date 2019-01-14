@@ -1,13 +1,13 @@
 Once `telly` is running, you can add it to Plex. **Plex Live TV/DVR requires Plex Pass at the time of writing**
 
 Overview:
-1. Add the virtual tuner to Plex.
+1. [Add the virtual tuner to Plex](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/_edit#add-the-virtual-tuner-to-plex).
 
-2. Configure EPG [Electronic Program Guide]; your choices are:
+2. [Configure EPG (Electronic Program Guide)](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/_edit#configure-epg); your choices are:
 
-2a. Plex' built-in guide
+   2a. [XMLTV guide](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/_edit#xmltv-epg)
 
-2b. XMLTV guide
+   2b. [Plex' built-in guide](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/_edit#plex-built-in-epg)
 
 You will find details on both EPG sources below.
 
@@ -31,6 +31,37 @@ Select the country in the bottom left and ensure Plex has found the channels. De
 # Configure EPG
 
 For EPG, you have two options.  Plex' built-in EPG and XMLTV EPG.  Most likely you will want to use XMLTV.
+
+## XMLTV EPG
+
+You may have an XMLTV EPG source.  This source could be:
+* telly itself [version 1.1 and up publish EPG]
+* a website like iptv-epg.com
+* your iptv provider
+* something else entirely
+
+If you're using XMLTV EPG, its is *STRONGLY RECOMMENDED* that you use telly's own EPG [which of course implies that telly 1.1 is also *STRONGLY RECOMMENDED*].  If you do so, the EPG will contain only those channels that are in your lineup, and in all likelihood all the channels will automatically match.  Channels that don't automatically match have no EPG and won't work with Plex anyway.  Plex *requires* EPG to show a channel in the grid.
+
+If you use any other XML EPG, you'll *most likely* have to match all the channels manually as above.
+
+In the initial EPG setup, click that orange text "Have an XMLTV guide..."
+
+[[/images/plex/plex-03-dvr-setup-ZIP-01.png|EPG start]]
+
+
+Enter the source for your EPG.  This can be an URL or a file path.  Click "CONTINUE":
+
+[[/images/plex/plex-04-dvr-setup-XML-01.png|entered URL]]
+
+
+Plex will load the channels...
+
+[[/images/plex/plex-04-dvr-setup-XML-02.png|Loading]]
+
+
+...and then present you with a list.  You may have to do the same matching here as described above.  In this case, I'm using telly-supplied EPG, so the channels automatically match.  Click "CONTINUE":
+
+[[/images/plex/plex-04-dvr-setup-XML-03.png|channels]]
 
 ## Plex' built-in EPG
 
@@ -72,38 +103,6 @@ This situation can be helped by setting channel numbers in your M3U to match an 
 Once all the channels are matched correctly, click "CONTINUE":
 
 [[/images/plex/plex-03-dvr-setup-ZIP-07.png|Matching done]]
-
-
-## XMLTV EPG
-
-You may have an XMLTV EPG source.  This source could be:
-* telly itself [version 1.1 and up publish EPG]
-* a website like iptv-epg.com
-* your iptv provider
-* something else entirely
-
-If you're using XMLTV EPG, its is *STRONGLY RECOMMENDED* that you use telly's own EPG [which of course implies that telly 1.1 is also *STRONGLY RECOMMENDED*].  If you do so, the EPG will contain only those channels that are in your lineup, and in all likelihood all the channels will automatically match.  Channels that don't automatically match have no EPG and won't work with Plex anyway.  Plex *requires* EPG to show a channel in the grid.
-
-If you use any other XML EPG, you'll *most likely* have to match all the channels manually as above.
-
-In the initial EPG setup, click that orange text "Have an XMLTV guide..."
-
-[[/images/plex/plex-03-dvr-setup-ZIP-01.png|EPG start]]
-
-
-Enter the source for your EPG.  This can be an URL or a file path.  Click "CONTINUE":
-
-[[/images/plex/plex-04-dvr-setup-XML-01.png|entered URL]]
-
-
-Plex will load the channels...
-
-[[/images/plex/plex-04-dvr-setup-XML-02.png|Loading]]
-
-
-...and then present you with a list.  You may have to do the same matching here as described above.  In this case, I'm using telly-supplied EPG, so the channels automatically match.  Click "CONTINUE":
-
-[[/images/plex/plex-04-dvr-setup-XML-03.png|channels]]
 
 ## Guide
 
