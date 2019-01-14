@@ -33,7 +33,7 @@ group-title
 telly uses these for filtering and EPG matching, depending on the version.
 
 ### HTTP links
-By default, telly works by simply redirecting Plex to the stream URL when it asks to tune a channel.  These links should be plain http links for this to work well.
+By default, telly works by simply redirecting Plex to the stream URL when it asks to tune a channel.  These links should be plain http/https links for this to work well.
 
 ### TS Streams
 Plex is not compatible with m3u8 streams.  Telly's FFMpeg support will transcode those streams into something that Plex accepts, but that will require some extra configuration.
