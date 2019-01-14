@@ -14,7 +14,7 @@ Any documentation that refers to running telly like this:
 ```
 is referring to this version of telly.
 
-# 1.1, the dev branch. The current version is 1.1.0.3.
+# 1.1, the dev branch. The current version is 1.1.0.5.
 
 ## THIS IS THE VERSION YOU PROBABLY WANT TO USE.
 
