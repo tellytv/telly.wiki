@@ -30,7 +30,7 @@ Select the country in the bottom left and ensure Plex has found the channels. De
 
 # Configure EPG
 
-For EPG, you have two options.  Plex' built-in EPG and XMLTV EPG.
+For EPG, you have two options.  Plex' built-in EPG and XMLTV EPG.  Most likely you will want to use XMLTV.
 
 ## Plex' built-in EPG
 
@@ -62,11 +62,12 @@ You'll need to choose the correct EPG channel for any that matched incorrectly o
 
 [[/images/plex/plex-03-dvr-setup-ZIP-06.png|choosing]]
 
+
 This is probably going to be a long irksome process.
 
-Be diligent and take it slow.  If you assign the same EPG to two channels, Plex will throw an error to that effect when you try to continue but it will not identify the duplicate.
+Be diligent and take it slow.  If you assign the same EPG to two channels, Plex will throw an error to that effect when you try to continue but it will not identify the duplicate.  In a list of 300 channels, that's a drag.
 
-This situation can be helped by setting channel numbers in your M3U to match an existing TV provider like DirectTV Minneapolis or whatever.
+This situation can be helped by setting channel numbers in your M3U to match an existing TV provider like DirectTV Minneapolis or whatever.  In that case, the channels will automatch.
 
 Once all the channels are matched correctly, click "CONTINUE":
 
@@ -81,7 +82,7 @@ You may have an XMLTV EPG source.  This source could be:
 * your iptv provider
 * something else entirely
 
-If you're using XMLTV EPG, its is *STRONGLY RECOMMENDED* that you use telly's own EPG.  If you do so, the EPG will contain only those channels that are in your lineup, and in all likelihood all the channels will automatically match.  Channels that don't automatic have no EPG and probably won't work with Plex anyway.
+If you're using XMLTV EPG, its is *STRONGLY RECOMMENDED* that you use telly's own EPG [which of course implies that telly 1.1 is also *STRONGLY RECOMMENDED*].  If you do so, the EPG will contain only those channels that are in your lineup, and in all likelihood all the channels will automatically match.  Channels that don't automatically match have no EPG and won't work with Plex anyway.  Plex *requires* EPG to show a channel in the grid.
 
 If you use any other XML EPG, you'll *most likely* have to match all the channels manually as above.
 
