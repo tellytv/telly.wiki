@@ -2,7 +2,7 @@ Telly is designed to work with what we'll call Plain Old IPTV.
 
 By that, we mean something like Iris, Vaders, Area51, Helix.
 
-Your IPTV provider has to publish **DIRECTLY** an M3U file that contains the M3U plus fields and plain old http links to the streams; ideally links to TS streams:
+Your IPTV provider has to publish **DIRECTLY** an M3U file that contains the M3U plus fields and plain old http/https links to the streams; ideally links to TS streams:
 
 ```
 #EXTM3U
