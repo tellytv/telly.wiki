@@ -22,12 +22,12 @@
 }
 
 "Source" = {
-  "Filter" = "Sports|Premium Movies|United States.*|USA"
+  "Filter" = "YOUR_FILTER_REGULAR_EXPRESSION"
   "FilterKey" = "group-title"
   "FilterRaw" = false
   "Name" = ""
   "Password" = "YOUR_IPTV_PASSWORD"
-  "Provider" = "Vaders"
+  "Provider" = "Iris"
   "Sort" = "group-title"
   "Username" = "YOUR_IPTV_USERNAME"
 }
@@ -41,7 +41,7 @@
 
 "Source" = {
   "EPG" = "http://myprovider.com/epg.xml"
-  "Filter" = "Sports|Premium Movies|United States.*|USA"
+  "Filter" = "YOUR_FILTER_REGULAR_EXPRESSION"
   "FilterKey" = "group-title"
   "FilterRaw" = false
   "M3U" = "http://myprovider.com/playlist.m3u"

@@ -103,7 +103,7 @@ You can delete lines with nano by putting the cursor on the line and pressing co
   Provider = "Custom"
   M3U = "http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts"
   EPG = "http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED"
-#  Filter = "Sports|Premium Movies|United States.*|USA"
+#  Filter = "YOUR_FILTER_REGULAR_EXPRESSION"
 #  FilterKey = "group-title"
 #  FilterRaw = false
 #  Sort = "group-title"

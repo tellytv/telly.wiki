@@ -20,10 +20,10 @@ Web:
   Listen-Address: '0.0.0.0:6077'
 Source:
   - Name: ''
-    Provider: Vaders
+    Provider: Iris
     Username: YOUR_IPTV_USERNAME
     Password: YOUR_IPTV_PASSWORD
-    Filter: Sports|Premium Movies|United States.*|USA
+    Filter: YOUR_FILTER_REGULAR_EXPRESSION
     FilterKey: group-title
     FilterRaw: false
     Sort: group-title
@@ -35,7 +35,7 @@ Source:
     Provider: Custom
     M3U: 'http://myprovider.com/playlist.m3u'
     EPG: 'http://myprovider.com/epg.xml'
-    Filter: Sports|Premium Movies|United States.*|USA
+    Filter: YOUR_FILTER_REGULAR_EXPRESSION
     FilterKey: group-title
     FilterRaw: false
     Sort: group-title

@@ -43,12 +43,12 @@
 # NONE OF THESE EXAMPLES WORK AS-IS; IF YOU DON'T CHANGE IT, DELETE IT ############################
 [[Source]]
   Name = ""                 # Name is optional and is used mostly for logging purposes
-  Provider = "Vaders"       # named providers currently supported are "Vaders", "area51", "Iris"
+  Provider = "Iris"       # named providers currently supported are "Vaders", "area51", "Iris"
 # IF YOUR PROVIDER IS NOT ONE OF THE ABOVE, CONFIGURE IT AS A "Custom" PROVIDER; SEE BELOW
   Username = "YOUR_IPTV_USERNAME"
   Password = "YOUR_IPTV_PASSWORD"
   # THE FOLLOWING KEYS ARE OPTIONAL IN THEORY, REQUIRED IN PRACTICE
-  Filter = "Sports|Premium Movies|United States.*|USA"
+  Filter = "YOUR_FILTER_REGULAR_EXPRESSION"
   FilterKey = "group-title" # FilterKey normally defaults to whatever the provider file says is best, 
                             # otherwise you must set this.
   FilterRaw = false         # FilterRaw will run your regex on the entire line instead of just specific keys.
@@ -71,7 +71,7 @@
   M3U = "http://myprovider.com/playlist.m3u"  # These can be either URLs or fully-qualified paths.
   EPG = "http://myprovider.com/epg.xml"
   # THE FOLLOWING KEYS ARE OPTIONAL IN THEORY, REQUIRED IN PRACTICE
-  Filter = "Sports|Premium Movies|United States.*|USA"
+  Filter = "YOUR_FILTER_REGULAR_EXPRESSION"
   FilterKey = "group-title" # FilterKey normally defaults to whatever the provider file says is best, 
                             # otherwise you must set this.
   FilterRaw = false         # FilterRaw will run your regex on the entire line instead of just specific keys.

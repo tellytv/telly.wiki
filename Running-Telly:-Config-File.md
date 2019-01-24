@@ -71,7 +71,7 @@ If you are running Windows, copy-pasting that URL [only the URL] into your web b
   Username = "YOUR_IPTV_USERNAME"
   Password = "YOUR_IPTV_PASSWORD"
   # THE FOLLOWING KEYS ARE OPTIONAL IN THEORY, REQUIRED IN PRACTICE
-  Filter = "Sports|Premium Movies|United States.*|USA"
+  Filter = "YOUR_FILTER_REGULAR_EXPRESSION"
   FilterKey = "group-title" # FilterKey normally defaults to whatever the provider file says is best, 
                             # otherwise you must set this.
   FilterRaw = false         # FilterRaw will run your regex on the entire line instead of just specific keys.
@@ -106,7 +106,7 @@ If you are running Windows, copy-pasting that URL [only the URL] into your web b
                             # This needs to be an M3Uplus file
   EPG = "http://myprovider.com/epg.xml"
   # THE FOLLOWING KEYS ARE OPTIONAL IN THEORY, REQUIRED IN PRACTICE
-  Filter = "Sports|Premium Movies|United States.*|USA"
+  Filter = "YOUR_FILTER_REGULAR_EXPRESSION"
   FilterKey = "group-title" # FilterKey normally defaults to whatever the provider file says is best, 
                             # otherwise you must set this.
   FilterRaw = false         # FilterRaw will run your regex on the entire line instead of just specific keys.
