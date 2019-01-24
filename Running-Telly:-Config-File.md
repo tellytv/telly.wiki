@@ -115,8 +115,13 @@ If you are running Windows, copy-pasting that URL [only the URL] into your web b
 ```
 ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) You only need one source; the ones you are not using should be commented out or deleted.![#f03c15](https://placehold.it/15/f03c15/000000?text=+)  The name and filter-related keys can be used with any of the sources.
 
-Most testing and deployments use the TOML format for the config file.  The config file can also be in JSON, YAML, HCL, and Java Properties formats if required.  These alternate formats receive very little testing compared to TOML, so if at all possible stick to TOML.  
-You can retrieve this example config file, auto-converted into these formats, from this wiki:
+Most testing and deployments use the TOML format for the config file.  The config file can also be in JSON, YAML, HCL, and Java Properties formats if required.  
+
+For example, the cloudbox role uses json because the cloudbox project already contained infrastructure to update a json config from a template.
+
+These alternate formats receive less testing compared to TOML by telly developers.  However, the file parsing is not done by telly directly, rather by a library, so risk is low.
+
+You can retrieve this example config file, auto-converted into these alternate formats, from this wiki:
 ```bash
 curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.json
 curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.yaml
