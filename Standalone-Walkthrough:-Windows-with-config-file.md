@@ -11,7 +11,7 @@ You need this to decompress and unarchive the gzipped tar archive that you'll do
 
 [[/images/windows/windows-7-zip.png|7-zip website]]
 
-First, download the telly release appropriate to your Windows installation:
+First, download the [telly release](https://github.com/tellytv/telly/releases) appropriate to your Windows installation:
 
 [[/images/windows/windows-00a.png|telly releases page]]
 
