@@ -38,7 +38,7 @@ Now open a command window and `cd` into that directory.
 
 > NOTE: I am running Windows under Parallels, so my "Downloads" directory shows up on the Z: drive.  Yours probably doesn't, so you can skip that.
 
-Let's run telly with the `-h` flag to show the help:
+Let's run telly with the `--help` flag to show the help:
 ```cmd
 Z:\Downloads\telly-1.1.0.3.windows-386>telly.exe --help
 Usage of telly.exe:
