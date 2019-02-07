@@ -20,6 +20,8 @@ Navigate to `app.plex.tv` and make sure you're logged in. Go to Settings -> Serv
 
 Click 'SET UP PLEX DVR'. The virtual tuner should show up automatically.  If it doesn't, click "Don't see your HDHomeRun device..." to add it manually - enter `TELLY_IP:TELLY_PORT`
 
+>NOTE: the image below shows port 6079.  The default is 6077.  You should enter whatever you have telly configured to use.
+
 [[/images/plex/plex-01-dvr-address.png|dvr address]]
 
 Plex will find your device (in some cases it continues to load but the "CONTINUE" button becomes orange, i.e. clickable. Click it).
