@@ -1,5 +1,5 @@
 > ATTENTION:
-> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta4.  If you try to go through this walkthrough, but substitute some other version, it probably will not work.
+> This walkthrough was tested with the version being shown below, which, as of this writing, is 1.1.0-Beta5.  If you try to go through this walkthrough, but substitute 1.0 or 1.5, it will not work.  Any 1.1 release should be safe.
 
 Windows has some special challenges for this sort of walkthrough; notably the lack of built-in tools to do things like uncompressing the telly release archives and retrieving files from the web.
 
@@ -16,7 +16,7 @@ First, download the [telly release](https://github.com/tellytv/telly/releases) a
 [[/images/windows/windows-00b.png|telly releases page]]
 
 > ATTENTION:
-> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta4.  If you try to go through this walkthrough, but substitute some other version, it probably will not work.
+> This walkthrough was tested with the version being shown below, which, as of this writing, is 1.1.0-Beta5.  If you try to go through this walkthrough, but substitute 1.0 or 1.5, it will not work.  Any 1.1 release should be safe.
 
 Extracting the gzipped tar archive is a two-step process.
 [[/images/windows/windows-02b-downloaded.png|telly downloaded]]
@@ -35,8 +35,6 @@ And in that directory you will find telly:
 
 Now open a command window and `cd` into that directory.
 [[/images/windows/windows-06b-command.png|telly command prompt]]
-
-> NOTE: I am running Windows under Parallels, so my "Downloads" directory shows up on the Z: drive.  Yours probably doesn't, so you can skip that.
 
 Let's run telly with the `--help` flag to show the help:
 ```cmd
