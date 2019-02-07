@@ -34,6 +34,8 @@ Select the country in the bottom left and ensure Plex has found the channels. De
 
 For EPG, you have two options.  Plex' built-in EPG and XMLTV EPG.  Most likely you will want to use XMLTV.
 
+NOTE: Plex only allows a single source of EPG for all your tuners.  The most common place this shows up is users who have a physical HDHomerun with an antenna and an IPTV account they're using with telly.  Complain to Plex about that.  The absolute easiest way to get around this is to stand up two plex servers, one for the HDHomerun, one for telly.  Lacking that, you'll need to get the additional channels into your telly EPG somehow, or add a few extra channels to telly's list to use for mapping purposes.  The guide will be wrong, but you'll be able to tune the channels.
+
 ## XMLTV EPG
 
 You may have an XMLTV EPG source.  This source could be:
