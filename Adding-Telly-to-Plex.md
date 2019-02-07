@@ -1,13 +1,13 @@
 Once `telly` is running, you can add it to Plex. **Plex Live TV/DVR requires Plex Pass at the time of writing**
 
 Overview:
-1. [Add the virtual tuner to Plex](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/_edit#add-the-virtual-tuner-to-plex).
+1. [Add the virtual tuner to Plex](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/#add-the-virtual-tuner-to-plex).
 
-2. [Configure EPG (Electronic Program Guide)](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/_edit#configure-epg); your choices are:
+2. [Configure EPG (Electronic Program Guide)](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/#configure-epg); your choices are:
 
-   2a. [XMLTV guide](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/_edit#xmltv-epg)
+   2a. [XMLTV guide](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/#xmltv-epg)
 
-   2b. [Plex' built-in guide](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/_edit#plex-built-in-epg)
+   2b. [Plex' built-in guide](https://github.com/tellytv/telly/wiki/Adding-Telly-to-Plex/#plex-built-in-epg)
 
 You will find details on both EPG sources below.
 
