@@ -99,6 +99,8 @@ docker run -d \
 
 docker logs -f telly-test
 ```
+Make sure you only change the first half of that `-v` line.
+
 Make sure that the shell script is executable:
 
 ```bash

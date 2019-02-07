@@ -1,5 +1,7 @@
 #!/bin/sh
 
+docker rm --force telly-test
+
 docker run -d \
   --name='telly-test' \
   -e TZ="America/Chicago" \

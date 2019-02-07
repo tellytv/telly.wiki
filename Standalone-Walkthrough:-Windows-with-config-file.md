@@ -13,28 +13,28 @@ You need this to decompress and unarchive the gzipped tar archive that you'll do
 
 First, download the [telly release](https://github.com/tellytv/telly/releases) appropriate to your Windows installation:
 
-[[/images/windows/windows-00a.png|telly releases page]]
+[[/images/windows/windows-00b.png|telly releases page]]
 
 > ATTENTION:
 > This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta4.  If you try to go through this walkthrough, but substitute some other version, it probably will not work.
 
 Extracting the gzipped tar archive is a two-step process.
-[[/images/windows/windows-02a-downloaded.png|telly downloaded]]
+[[/images/windows/windows-02b-downloaded.png|telly downloaded]]
 
 Right-click on the gzipped file and choose "7-zip -> Extract here":
-[[/images/windows/windows-03a-ungzip.png|telly ungzip]]
+[[/images/windows/windows-03b-ungzip.png|telly ungzip]]
 
 Right-click on the new file [the tar archive] and choose "7-zip -> Extract here":
-[[/images/windows/windows-04a-untar.png|telly untar]]
+[[/images/windows/windows-04b-untar.png|telly untar]]
 
 This will leave you with a new directory:
-[[/images/windows/windows-05a-unarchived.png|telly unarchived]]
+[[/images/windows/windows-05b-unarchived.png|telly unarchived]]
 
 And in that directory you will find telly:
 [[/images/windows/windows-05b-folder.png|telly folder]]
 
 Now open a command window and `cd` into that directory.
-[[/images/windows/windows-06a-command.png|telly command prompt]]
+[[/images/windows/windows-06b-command.png|telly command prompt]]
 
 > NOTE: I am running Windows under Parallels, so my "Downloads" directory shows up on the Z: drive.  Yours probably doesn't, so you can skip that.
 
@@ -71,16 +71,16 @@ Paste it into a new notepad document:
 > NOTE: this must be Notepad or another text-only editor.  DO NOT use something like MS Word.
 
 Save it in the same directory as telly with the name `telly.config.toml`:
-[[/images/windows/windows-10a-saving.png|telly saving]]
+[[/images/windows/windows-10b-saving.png|telly saving]]
 
 Leave the config file open in Notepad.
 
 Back in the command window, type `dir` to verify that the file is in the right place and has the correct name:
 ```cmd
-Z:\Downloads\telly-1.1.0.3.windows-386>dir
+Z:\Downloads\telly-1.1.0.3.windows-amd64>dir
  Volume in drive Z is Shared Folders
 
- Directory of Z:\Downloads\telly-1.1.0.3.windows-386
+ Directory of Z:\Downloads\telly-1.1.0.5.windows-amd64
 
 09/05/2018  06:23 PM        18,739,200 telly.exe
 08/10/2018  12:29 PM             1,069 LICENSE
@@ -89,7 +89,7 @@ Z:\Downloads\telly-1.1.0.3.windows-386>dir
                4 File(s)     18,745,143 bytes
                0 Dir(s)  40,863,023,104 bytes free
 
-Z:\Downloads\telly-1.1.0.3.windows-386>
+Z:\Downloads\telly-1.1.0.5.windows-amd64>
 ```
 
 From here, we will edit the config file in Notepad and run it in that command window.
@@ -99,7 +99,7 @@ The first thing we will change is the [Web] section; for purposes of this how-to
 We need the local IP address of your PC.  In your command window, type `ipconfig`:
 
 ```cmd
-Z:\Downloads\telly-1.1.0.3.windows-386>ipconfig
+Z:\Downloads\telly-1.1.0.5.windows-amd64>ipconfig
 
 Windows IP Configuration
 
@@ -147,8 +147,8 @@ Delete all the Source blocks EXCEPT for the "Custom" source, and enter your M3U 
 Save the file, go back to your terminal, and run telly.  You should see something like this:
 
 ```cmd
-Z:\Downloads\telly-1.1.0.3.windows-386>telly.exe
-[36mINFO[0m[2018-09-23T11:58:30-05:00] telly is preparing to go live (version=1.1.0.3, branch=dev, revision=cec8d730177b15a6d1f60d879d2db493f9de51a3)
+Z:\Downloads\telly-1.1.0.5.windows-amd64>telly.exe
+[36mINFO[0m[2018-09-23T11:58:30-05:00] telly is preparing to go live (version=1.1.0.5, branch=dev, revision=567f9062e94f32fd46bd6b82f10c1ac2e7f711c5)
 [36mINFO[0m[2018-09-23T11:58:30-05:00] Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts
 [36mINFO[0m[2018-09-23T11:58:31-05:00] Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED
 [36mINFO[0m[2018-09-23T11:58:42-05:00] Loaded 629 channels into the lineup from
@@ -164,8 +164,8 @@ Plex has a limit of 420 channels; more than that result in unpredictable behavio
 If, instead, you see something like this:
 
 ```cmd
-Z:\Downloads\telly-1.1.0.3.windows-386>telly.exe
-[36mINFO[0m[2018-09-24T11:39:05-05:00] telly is preparing to go live (version=1.1.0.3, branch=dev, revision=cec8d730177b15a6d1f60d879d2db493f9de51a3)
+Z:\Downloads\telly-1.1.0.5.windows-amd64>telly.exe
+[36mINFO[0m[2018-09-24T11:39:05-05:00] telly is preparing to go live (version=1.1.0.5, branch=dev, revision=567f9062e94f32fd46bd6b82f10c1ac2e7f711c5)
 [36mINFO[0m[2018-09-24T11:39:06-05:00] telly is live and on the air!
 [36mINFO[0m[2018-09-24T11:39:06-05:00] Broadcasting from http://localhost:6077/
 [36mINFO[0m[2018-09-24T11:39:06-05:00] EPG URL: http://localhost:6077/epg.xml
@@ -230,10 +230,8 @@ Save the config file and run telly again:
 >NOTE: You may get asked to allow network access.  You should allow this.
 
 ```cmd
-Z:\Downloads>cd telly-1.1.0.3.windows-386
-
-Z:\Downloads\telly-1.1.0.3.windows-386>telly.exe
-[36mINFO[0m[2018-09-23T12:14:53-05:00] telly is preparing to go live (version=1.1.0.3, branch=dev, revision=cec8d730177b15a6d1f60d879d2db493f9de51a3)
+Z:\Downloads\telly-1.1.0.5.windows-amd64>telly.exe
+[36mINFO[0m[2018-09-23T12:14:53-05:00] telly is preparing to go live (version=1.1.0.5, branch=dev, revision=567f9062e94f32fd46bd6b82f10c1ac2e7f711c5)
 [36mINFO[0m[2018-09-23T12:14:53-05:00] Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts
 [36mINFO[0m[2018-09-23T12:14:54-05:00] Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED
 [36mINFO[0m[2018-09-23T12:15:08-05:00] Loaded 119 channels into the lineup from
