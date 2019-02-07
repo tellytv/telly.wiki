@@ -46,7 +46,7 @@ You may have an XMLTV EPG source.  This source could be:
 
 If you're using XMLTV EPG, its is *STRONGLY RECOMMENDED* that you use telly's own EPG [which of course implies that telly 1.1 is also *STRONGLY RECOMMENDED*].  If you do so, the EPG will contain only those channels that are in your lineup, and in all likelihood all the channels will automatically match.  Channels that don't automatically match have no EPG and won't work with Plex anyway.  Plex *requires* EPG to show a channel in the grid.
 
-If you use any other XML EPG, you'll *most likely* have to match all the channels manually as above.
+If you use any other XML EPG, you'll *most likely* have to match all the channels manually as described n the next section.
 
 In the initial EPG setup, click that orange text "Have an XMLTV guide..."
 
