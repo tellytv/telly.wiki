@@ -40,7 +40,7 @@ Now open a command window and `cd` into that directory.
 
 Let's run telly with the `--help` flag to show the help:
 ```cmd
-Z:\Downloads\telly-1.1.0.3.windows-386>telly.exe --help
+C:\Users\chaz\Downloads\telly-1.1.0.5.windows-amd64>telly.exe -h
 Usage of telly.exe:
   -c, --config.file string          Path to your config file. If not set, configuration is searched for in the current working directory, $HOME/.telly/ and /etc/telly/. If provided, it will override all other arguments and environment variables. $(TELLY_CONFIG_FILE)
       --log.level string            Only log messages with the given severity or above. Valid levels: [debug, info, warn, error, fatal] $(TELLY_LOG_LEVEL) (default "info")
@@ -50,7 +50,6 @@ Usage of telly.exe:
   -l, --web.listen-address string   Address to listen on for web interface and telemetry $(TELLY_WEB_LISTEN_ADDRESS) (default "localhost:6077")
 pflag: help requested
 
-Z:\Downloads\telly-1.1.0.3.windows-386>
 ```
 > Note: telly will often produce more output than will be shown here; typically the material not shown here will be error messages that would only serve as clutter in this context.
 
