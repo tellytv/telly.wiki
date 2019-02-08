@@ -26,6 +26,8 @@ Click 'SET UP PLEX DVR'. The virtual tuner should show up automatically.  If it 
 
 Plex will find your device (in some cases it continues to load but the "CONTINUE" button becomes orange, i.e. clickable. Click it).
 
+Note: when you enter the address manually, the DVR will likely NOT show up.  You will notice that the "Continue" button will become clickable, however.  Don't worry about the missing tuner image if the button is clickable.
+
 Select the country in the bottom left and ensure Plex has found the channels. Depending on the version of `telly` and how you have it configured, the channels may start at 10000. Click "CONTINUE".
 
 [[/images/plex/plex-02-dvr-setup-01.png|dvr channels]]
