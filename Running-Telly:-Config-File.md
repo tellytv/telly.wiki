@@ -102,9 +102,11 @@ If you are running Windows, copy-pasting that URL [only the URL] into your web b
                             # "Custom" is telly's internal identifier for this 'Provider'
                             # If you change it to "NAMEOFPROVIDER" telly's reaction will be
                             # "I don't recognize a provider called 'NAMEOFPROVIDER'."
-  M3U = "http://myprovider.com/playlist.m3u"  # These can be either URLs or fully-qualified paths.
+  M3U = "http://myprovider.com/playlist.m3u"  # This can be either URL or fully-qualified path.
                             # This needs to be an M3Uplus file
-  EPG = "http://myprovider.com/epg.xml"
+                            # IT CANNOT BE A STREAM ADDRESS
+                            # IT CANNOT BE AN M3U THAT LINKS TO ANOTHER M3U
+  EPG = "http://myprovider.com/epg.xml"       # This can be either URL or fully-qualified path.
   # THE FOLLOWING KEYS ARE OPTIONAL IN THEORY, REQUIRED IN PRACTICE
   Filter = "YOUR_FILTER_REGULAR_EXPRESSION"
   FilterKey = "group-title" # FilterKey normally defaults to whatever the provider file says is best, 
