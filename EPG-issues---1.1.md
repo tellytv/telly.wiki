@@ -43,6 +43,8 @@ You can see that the common thread here is the `tvg-id`: "hbo.us".  It ties prog
 
 M3U `tvg-id="hbo.us"` matches EPG `channel="hbo.us"`.
 
+### Why is my EPG empty?
+
 Recently we worked with a user who had channels in the lineup, but the Telly EPG was empty even though the EPG file contained data for that channel.  Here's why:
 
 M3U Channel:
