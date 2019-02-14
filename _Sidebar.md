@@ -63,6 +63,7 @@
 - [[FAQ]]
 - [[Logs]]
 - [[Connection issues - 1.1]]
+- [[EPG issues - 1.1]]
 - [[File encoding - 1.1]]
 - [[No channels - 1.1]]
 - [[Telly suddenly won't start]]
