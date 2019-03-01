@@ -1,6 +1,8 @@
 > ATTENTION:
 > This walkthrough was tested with the version being shown below, which, as of this writing, is 1.1.0-Beta5.  If you try to go through this walkthrough, but substitute 1.0 or 1.5, it will not work.  Any 1.1 release should be safe.
 
+### Please follow this walkthrough exactly as written.  Don't put files in alternate locations or do things differently to how they are described here until you've seen it work and have an understanding of WHY things work the way they do.  This walkthrough has been followed successfully many many times on several different Windows setups.  The screenshots and output samples were all captured while running through it.  It works as written.  Please follow it at least the first time through for the best chance of success.
+
 Windows has some special challenges for this sort of walkthrough; notably the lack of built-in tools to do things like uncompressing the telly release archives and retrieving files from the web.
 
 That means that unlike the Mac OS X and Linux cases. you'll need to install a prerequisite, and some of the steps will be more "Now go do this thing" rather than "type this specific command":
