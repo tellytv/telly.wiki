@@ -35,7 +35,7 @@ And in that directory you will find telly:
 
 
 ### IMPORTANT:
-### Telly is a command-line program.  If you double-click the exe file you'll see a command window open, print out some logging, then close.  This is standard Windows behavior.  You need to run telly from a command line or as part of a script.
+### Telly is a command-line program.  If you double-click `telly.exe` you'll see a command window open, print out some logging, then close.  This is standard Windows behavior.  You need to run telly from a command line or as part of a script.
 
 Now open a command window and `cd` into that directory.
 [[/images/windows/windows-06b-command.png|telly command prompt]]
