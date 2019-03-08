@@ -54,6 +54,8 @@ Plex, of course, has a built-in EPG, which one significant limitation for IPTV u
 
 If you can generate an XML-TV file through a script or some other means, you can tell Plex to use that.
 
+There is some information on how the M3U and EPG connect [here](https://github.com/tellytv/telly/wiki/EPG-issues---1.1)
+
 ## Other Plex EPG issues
 
 Plex only allows a single source of EPG for ALL connected tuners on a given Plex server, so if you thought you were going to be clever and stand up two tellys, one with US and one with UK channels, you will be disabused of that notion when you add the second tuner and are NOT asked for EPG details.  The easiest possible solution here is to set up two Plex servers, one for each tuner.
