@@ -84,6 +84,8 @@ For purposes of this tutorial, I'll use an Iris account, but I'll configure it a
 
 **Make sure that you are using an M3UPLUS file or link, not an M3U.**
 
+Details on the difference between them can be found [here](https://github.com/tellytv/telly/wiki/Prerequisites%3A-IPTV-Account).
+
 Delete all the Source blocks EXCEPT for the "Custom" source, and enter your M3U and EPG URLs.  Comment out the four filter-related lines:
 
 ```
