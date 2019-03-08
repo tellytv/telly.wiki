@@ -7,7 +7,7 @@
 ## Prerequisites ##
 - [[Prerequisites|Prerequisites: Presumptions]]
 - [[IPTV requirements|Prerequisites: IPTV Account]]
-- [[IPTV requirements|Prerequisites: XML-TV Guide]]
+- [[XML-TV requirements|Prerequisites: XML-TV Guide]]
 - [[Only Plex|Prerequisites: Only Plex Supported]]
 
 ## Install ##
