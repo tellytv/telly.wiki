@@ -10,7 +10,8 @@ Here's an example from Iris:
 
 The channel entry from the m3u file [some linefeeds have been added to improve readability]:
 ```
-#EXTINF:-1 tvg-id="hbo.us" tvg-name="USA: HBO HD" 
+#EXTINF:-1 tvg-id="hbo.us" 
+  tvg-name="USA: HBO HD" 
   tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/HBO_logo.svg/330px-HBO_logo.svg.png" 
   group-title="VIP USA ENTERTAINMENT",USA: HBO HD
 http://irislinks.net:83/11111111/22222222/308876
@@ -51,7 +52,8 @@ M3U Channel:
 ```
 #EXTINF:-1 tvg-name="ESPNNews" 
   tvg-logo="http://guide.smoothstreams.tv/assets/images/channels/1.png" 
-  tvg-id="1.smoothstreams.tv" channel-id="1",ESPNNews
+  tvg-id="1.smoothstreams.tv" 
+  channel-id="1",ESPNNews
 rtmp://deu.smoothstreams.tv:3625/view247?wmsAuthSign=LONG_TOKEN.stream
 ```
 
@@ -91,7 +93,7 @@ Programmes:
   <episode-num system="dd_progid">305293</episode-num>
 </programme>
 ```
-In the EPG XML, that same channel is Ided as `id="I207.59976.zap2it.com"`.
+In the EPG XML, that same channel is IDed as `id="I207.59976.zap2it.com"`.
 
 There is a link between "channel" and "programme" within the EPG, but there is nothing to tie the M3U channel to the EPG channel.  
 
