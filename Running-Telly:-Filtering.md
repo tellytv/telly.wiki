@@ -28,6 +28,20 @@ Telly will apply the regex in `Filter` to the field in `FilterKey`, allowing jus
 
 If `FilterRaw` is true, the regex is applied to the entire line, so if you want to write filters that span tags you can do that.  For example, say you want to include `tvg-id="channel.id" tvg-name="English.channel.name"` but not `tvg-id="channel.id" tvg-name="French.channel.name"`.  This provision is not often used.
 
+As a ridiculous example, this:
+```
+  Filter = "hbo.us"
+  FilterKey = "group-title"
+  FilterRaw = false
+```
+finds 0 channels, because there are no channels with "hbo.us" in the group-title tag, while this:
+```
+  Filter = "hbo.us"
+  FilterKey = "group-title"
+  FilterRaw = true
+```
+Finds the 3 channels that have "hbo.us" anywhere in the M3U info line.
+
 By default it's going to apply the filter to `group-title`, and that's typically what people want to filter on.  They want all the movie channels, or the "UK ENTERTAINMENT" group, or that sort of thing.
 
 Telly uses the Go regex library, which is somewhat limited compared to some you may be used to [for example, I don't think my CD example above can be expressed in Go Regex]; however, for the purpose it typically works well.  Just think in terms of coming up with a list of things you want to include rather than trying to leverage things you want to leave behind.
