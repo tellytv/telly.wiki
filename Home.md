@@ -6,7 +6,7 @@
 
 ## Prerequisites ##
 - [[Prerequisites|Prerequisites: Presumptions]]
-- [[IPTV Requirements|Prerequisites: IPTV Account]]
+- [[IPTV requirements|Prerequisites: IPTV Account]]
 - [[XML-TV requirements|Prerequisites: XML-TV Guide]]
 - [[Only Plex|Prerequisites: Only Plex Supported]]
 
@@ -48,7 +48,8 @@
     - [[UNRAID|Docker Walkthrough: UNRAID with config file]]
     - [[CloudBox|Docker Walkthrough: CloudBox with config file]]
     - [[NAS - Synology|Docker Walkthrough: Synology NAS with config file]]
-    - [[NAS|Docker Walkthrough: NAS with config file]]
+    - [[NAS - QNAP|Docker Walkthrough: QNAP NAS with config file]]
+    - [[NAS - Generic|Docker Walkthrough: NAS with config file]]
 - [[Filtering|Running Telly: Filtering]]
 - [[Config File|Running Telly: Config File]]
 - [[FFMpeg|Running Telly: FFMpeg]]
@@ -65,8 +66,10 @@
 - [[FAQ]]
 - [[Logs]]
 - [[Connection issues - 1.1]]
+- [[EPG issues - 1.1]]
 - [[File encoding - 1.1]]
 - [[No channels - 1.1]]
+- [[Telly suddenly won't start]]
 
 ## Development ##
 - [[Build]]
