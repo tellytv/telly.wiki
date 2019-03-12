@@ -18,6 +18,8 @@ Teaching regular expressions [regex] is out of scope for this article, but in sh
 
 For example, if you had a list of all your CDs, you might want to pull out just those CDs where the artist contains "Who" OR "Garbage" OR "Blues" (but only if Blues is NOT followed by "Traveler").  That sort of recipe is expressible via a regex.
 
+The most common regex used in telly is something like: "USA" OR "HBO" OR "ESPN".  The vertical bar means "OR", so this is expressed as `"USA|HBO|ESPN"`.
+
 The telly config file filter section consists of three fields:
 ```
   Filter = "Some|String|Here"
@@ -42,11 +44,11 @@ finds 0 channels, because there are no channels with "hbo.us" in the group-title
 ```
 Finds the 3 channels that have "hbo.us" anywhere in the M3U info line.
 
-By default it's going to apply the filter to `group-title`, and that's typically what people want to filter on.  They want all the movie channels, or the "UK ENTERTAINMENT" group, or that sort of thing.
+By default it's going to apply the filter to `group-title`, and that's typically what people want to filter on.  They want all the movie channels, or the "UK ENTERTAINMENT" group, or that sort of thing.  Using the FilterRaw option makes filtering considerably more complex, because telly's filtering doesn't allow "NOT".  Using the RAW option can lead to many unintended matches that will be hard to account for. 
 
 Telly uses the Go regex library, which is somewhat limited compared to some you may be used to [for example, I don't think my CD example above can be expressed in Go Regex]; however, for the purpose it typically works well.  Just think in terms of coming up with a list of things you want to include rather than trying to leverage things you want to leave behind.
 
-That vertical bar means "OR", so the example above reads as "find channels where the group-title field contains 'Some' OR 'String' OR 'Here'".
+As mentioned above, that vertical bar means "OR", so the example above reads as "find channels where the group-title field contains 'Some' OR 'String' OR 'Here'".
 
 ## Examples
 
@@ -119,6 +121,12 @@ VIP USA SPORTS NETWORKS
 Say I want just UK channels:
 
 ```
+  Filter = "UK"
+  FilterKey = "group-title"
+  FilterRaw = false
+```
+
+```
 ➜  telly-test-harness ./groups.sh UK
 Using filter: UK
       10
@@ -133,7 +141,16 @@ UK SPORTS NETWORKS
 UK VIP HD/FHD
 UK VIP SD
 ```
+All of those groups made it through, because all their names contain "UK".
+
 Maybe I want only those "NETWORKS" groups, so let's try "UK, then a space, then some characters, then a space, then NETWORK":
+
+```
+  Filter = "UK .* NETWORKS"
+  FilterKey = "group-title"
+  FilterRaw = false
+```
+
 ```
 ➜  telly-test-harness ./groups.sh "UK .* NETWORKS"
 Using filter: UK .* NETWORKS
@@ -143,8 +160,15 @@ UK MOVIE NETWORKS
 UK NEWS NETWORKS
 UK SPORTS NETWORKS
 ```
+All those groups contain "UK ", then some characters, then " NETWORKS".
 
 Taking off the UK brings a bunch more groups in:
+```
+  Filter = ".* NETWORKS"
+  FilterKey = "group-title"
+  FilterRaw = false
+```
+
 ```
 ➜  telly-test-harness ./groups.sh ".* NETWORKS"
 Using filter: .* NETWORKS
@@ -167,7 +191,7 @@ USA MOVIE NETWORKS
 USA NEWS NETWORKS
 VIP USA SPORTS NETWORKS
 ```
-You can see that all those group-titles contains "some characters, then a space, then NETWORKS"
+You can see that all those group-titles contain "some characters, then a space, then NETWORKS"
 
 Say I want to include these groups:
 ```
@@ -186,6 +210,12 @@ USA NEWS NETWORKS
 VIP USA ENTERTAINMENT
 ```
 One filter would be:
+```
+  Filter = "LOCAL NETWORKS|ESPN|PREMIUM HD |UK D| ENTERTAINMENT| MOVIE NETWORKS|USA NEWS NETWORKS|VIP USA ENTERTAINMENT"
+  FilterKey = "group-title"
+  FilterRaw = false
+```
+
 ```
 ➜  telly-test-harness ./groups.sh "LOCAL NETWORKS|ESPN|PREMIUM HD |UK D| ENTERTAINMENT| MOVIE NETWORKS|USA NEWS NETWORKS|VIP USA ENTERTAINMENT"
 Using filter: LOCAL NETWORKS|ESPN|PREMIUM HD |UK D| ENTERTAINMENT| MOVIE NETWORKS|USA NEWS NETWORKS|VIP USA ENTERTAINMENT
