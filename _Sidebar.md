@@ -63,6 +63,7 @@
 - [[Choosing a Docker Image|Choosing a Docker Image]]
 
 ## Troubleshooting ##
+- [[What success looks like]]
 - [[FAQ]]
 - [[Logs]]
 - [[Connection issues - 1.1]]
