@@ -1,5 +1,9 @@
 To generate these logs, I started telly and then retrieved a channel from the lineup using `curl`.
 
+Here most of the activity is on the client side because telly's doing the minimum, just redirecting.
+
+Here you can see telly responding to the channel request; it's issuing a redirect to the provider stream.
+
 ### telly side
 ```
 time="2019-03-13T22:04:26Z" level=info msg="telly is preparing to go live (version=1.1.0.5, branch=dev, revision=0d28df61af33f5f0779427d8ad24d62a719e478c)"
@@ -12,13 +16,12 @@ time="2019-03-13T22:04:37Z" level=info msg="EPG URL: http://0.0.0.0:6077/epg.xml
 time="2019-03-13T22:04:45Z" level=info msg="Serving channel number 10321"
 ```
 
-There you can see telly responding to the channel request; it's issuing a redirect to the provider stream.
-
 ### client side
 
 Some identifying data has been redacted here.
 
 Here we request the channel.  Telly returns a redirect to the URL from the M3U, which starts streaming the video data.
+
 ```
 ChazTD-MBP~(:|✔) % curl -fLv -o output.dat http://192.168.43.244:6077/auto/v10321
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
