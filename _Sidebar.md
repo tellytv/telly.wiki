@@ -53,6 +53,7 @@
 - [[Filtering|Running Telly: Filtering]]
 - [[Config File|Running Telly: Config File]]
 - [[FFMpeg|Running Telly: FFMpeg]]
+- [[EPG Update|Running Telly: updating EPG]]
 ### Telly - TNG: 1.5 ###
 - [[Web Interface|Running Telly: Web Interface]]
 
