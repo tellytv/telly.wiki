@@ -73,41 +73,19 @@ Save the file and go back to your terminal.
 
 There's a skeleton shell script to run telly in docker.  This will allow us to make changes to the run command more easily than on the command line.
 
-Download the shell script template and open it in an editor. The command below will open the file in TextEdit, which comes with OS X:
+Download the shell script template.
+
 ```bash
 ➜  telly-docker curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly-docker.sh
-➜  telly-docker open -e telly-docker.sh
 ```
-[[/images/osx/shell.png|file open in editor]]
-
-Edit the shell script to adjust the path `/path/to/your/telly.config.toml`.  Use the `pwd` command to get the path you need:
-```bash
-➜  telly-docker pwd
-/Users/cl186073/telly-docker
-```
-I would replace `/path/to/your/telly.config.toml` with `/Users/cl186073/telly-docker/telly.config.toml`.
-
-After:
-```bash
-#!/bin/sh
-
-docker run -d \
-  --name='telly-test' \
-  -e TZ="America/Chicago" \
-  -p '6077:6077/tcp' \
-  -v /Users/cl186073/telly-docker/telly.config.toml:/etc/telly/telly.config.toml \
-  --restart unless-stopped \
-  tellytv/telly:dev
-
-docker logs -f telly-test
-```
-Make sure you only change the first half of that `-v` line.
 
 Make sure that the shell script is executable:
 
 ```bash
 ➜  telly-docker chmod a+x telly-docker.sh
 ```
+
+This shell script will work without modification IF your config file is in the same directory as the script [this is true if you've been following this walkthrough].
 
 Now run that shell script:
 

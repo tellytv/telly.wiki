@@ -12,6 +12,7 @@ IPTV:
   Streams: 1
   Starting-Channel: 10000
   XMLTV-Channels: true
+# FFMpeg = true
 Log:
   Level: info
   Requests: true

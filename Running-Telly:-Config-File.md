@@ -123,6 +123,8 @@ For example, the cloudbox role uses json because the cloudbox project already co
 
 These alternate formats receive less testing compared to TOML by telly developers.  However, the file parsing is not done by telly directly, rather by a library, so risk is low.
 
+Note that position is significant for these elements; some of the alternate formats below do not include all possible elements; refer to the TOML example above for all available elements and their positions.
+
 You can retrieve this example config file, auto-converted into these alternate formats, from this wiki:
 ```bash
 curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.json
