@@ -27,7 +27,7 @@ time="2019-03-13T22:01:06Z" level=info msg="  libavresample   4.  0.  0 /  4.  0
 time="2019-03-13T22:01:06Z" level=info msg="  libswscale      5.  1.100 /  5.  1.100"
 time="2019-03-13T22:01:06Z" level=info msg="  libswresample   3.  1.100 /  3.  1.100"
 time="2019-03-13T22:01:06Z" level=info msg="  libpostproc    55.  1.100 / 55.  1.100"
-time="2019-03-13T22:01:13Z" level=info msg="Input #0, mpegts, from 'http://iptv-area-51.tv:2095/sy1e9lD0DT34/r3y3IjVrLVrZ/103':"
+time="2019-03-13T22:01:13Z" level=info msg="Input #0, mpegts, from 'http://iptv-area-51.tv:2095/REDACTED/REDACTED/103':"
 time="2019-03-13T22:01:13Z" level=info msg="  Duration: N/A, start: 17920.016933, bitrate: N/A"
 time="2019-03-13T22:01:13Z" level=info msg="  Program 1 "
 time="2019-03-13T22:01:13Z" level=info msg="    Metadata:"
