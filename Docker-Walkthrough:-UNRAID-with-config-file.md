@@ -10,6 +10,8 @@ Place that config file into the folder you plan to use as the telly docker's `ap
 
 Edit the [config file](https://github.com/tellytv/telly/wiki/Running-Telly%3A-Config-File) as required for IPTV provider and filter; see one of the platform-specific walkthroughs for details.
 
+NOTE: the default filter WILL NOT WORK.  You will need to come up with a filter for your provider and desired channels.
+
 Add a new docker using the template you just installed.
 
 1. Go to the docker tab in unraid
