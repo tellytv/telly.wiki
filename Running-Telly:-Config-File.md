@@ -72,8 +72,9 @@ If you are running Windows, copy-pasting that URL [only the URL] into your web b
   Password = "YOUR_IPTV_PASSWORD"
   # THE FOLLOWING KEYS ARE OPTIONAL IN THEORY, REQUIRED IN PRACTICE
   Filter = "YOUR_FILTER_REGULAR_EXPRESSION"
-  FilterKey = "group-title" # FilterKey normally defaults to whatever the provider file says is best, 
-                            # otherwise you must set this.
+                            # Telly is written in Go, and uses the Go regular expression system, 
+                            # which is limited compared to other regular expression parsers.
+  FilterKey = "group-title" # Telly applies the regular expression to the contents of this key in the M3U.
   FilterRaw = false         # FilterRaw will run your regex on the entire line instead of just specific keys.
   Sort = "group-title"      # Sort will alphabetically sort your channels by the M3U key provided
 
@@ -109,8 +110,9 @@ If you are running Windows, copy-pasting that URL [only the URL] into your web b
   EPG = "http://myprovider.com/epg.xml"       # This can be either URL or fully-qualified path.
   # THE FOLLOWING KEYS ARE OPTIONAL IN THEORY, REQUIRED IN PRACTICE
   Filter = "YOUR_FILTER_REGULAR_EXPRESSION"
-  FilterKey = "group-title" # FilterKey normally defaults to whatever the provider file says is best, 
-                            # otherwise you must set this.
+                            # Telly is written in Go, and uses the Go regular expression system, 
+                            # which is limited compared to other regular expression parsers.
+  FilterKey = "group-title" # Telly applies the regular expression to the contents of this key in the M3U.
   FilterRaw = false         # FilterRaw will run your regex on the entire line instead of just specific keys.
   Sort = "group-title"      # Sort will alphabetically sort your channels by the M3U key provided
 # END TELLY CONFIG  ###############################################################################
