@@ -1,5 +1,5 @@
 > ATTENTION:
-> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta4.  If you try to go through this walkthrough, but substitute some other version, it probably will not work.
+> This walkthrough is specific to the version being shown below, which, as of this writing, is 1.1.0-Beta5.  If you try to go through this walkthrough, but substitute some other version, it probably will not work.
 > If you're going through this walkthrough, you should perhaps copy-paste the commands below.  Do not substitute what you think may be the "latest version" here.
 
 ### Please follow this walkthrough exactly as written. Don't put files in alternate locations or do things differently to how they are described here until you've seen it work and have an understanding of WHY things work the way they do. This walkthrough has been followed successfully many many times on several different setups. The screenshots and output samples were all captured while running through it. It works as written. Please follow it at least the first time through for the best chance of success.
@@ -20,21 +20,21 @@ Create a new directory and cd into it:
 ```
 Download the latest release:
 ```bash
-➜  telly-tutorial curl -fLO https://github.com/tellytv/telly/releases/download/v1.1.0-Beta3/telly-1.1.0.2.darwin-amd64.tar.gz
+➜  telly-tutorial curl -fLO https://github.com/tellytv/telly/releases/download/v1.1.0-Beta5/telly-1.1.0.5.darwin-amd64.tar.gz
 ```
 Uncompress the archive and cd into the new directory:
 ```bash
-➜  telly-tutorial tar -xvf telly-1.1.0.2.darwin-amd64.tar.gz
-x telly-1.1.0.2.darwin-amd64/
-x telly-1.1.0.2.darwin-amd64/LICENSE
-x telly-1.1.0.2.darwin-amd64/NOTICE
-x telly-1.1.0.2.darwin-amd64/telly
-➜  telly-tutorial cd telly-1.1.0.2.darwin-amd64
-➜  telly-1.1.0.2.darwin-amd64
+➜  telly-tutorial tar -xvf telly-1.1.0.5.darwin-amd64.tar.gz
+x telly-1.1.0.5.darwin-amd64/
+x telly-1.1.0.5.darwin-amd64/LICENSE
+x telly-1.1.0.5.darwin-amd64/NOTICE
+x telly-1.1.0.5.darwin-amd64/telly
+➜  telly-tutorial cd telly-1.1.0.5.darwin-amd64
+➜  telly-1.1.0.5.darwin-amd64
 ```
 And run telly with the `-h` flag to show the help:
 ```bash
-➜  telly-1.1.0.2.darwin-amd64 ./telly -h
+➜  telly-1.1.0.5.darwin-amd64 ./telly -h
 Usage of ./telly:
   -c, --config.file string          Path to your config file. If not set, configuration is searched for in the current working directory, $HOME/.telly/ and /etc/telly/. If provided, it will override all other arguments and environment variables. $(TELLY_CONFIG_FILE)
       --log.level string            Only log messages with the given severity or above. Valid levels: [debug, info, warn, error, fatal] $(TELLY_LOG_LEVEL) (default "info")
@@ -43,7 +43,7 @@ Usage of ./telly:
   -b, --web.base-address string     The address to expose via discovery. Useful with reverse proxy $(TELLY_WEB_BASE_ADDRESS) (default "localhost:6077")
   -l, --web.listen-address string   Address to listen on for web interface and telemetry $(TELLY_WEB_LISTEN_ADDRESS) (default "localhost:6077")
 pflag: help requested
-➜  telly-1.1.0.2.darwin-amd64
+➜  telly-1.1.0.5.darwin-amd64
 ```
 > Note: telly will often produce more output than will be shown here; typically the material not shown here will be error messages that would only serve as clutter in this context.
 
@@ -53,8 +53,8 @@ Step one is to create a config file.
 
 Download the config file template and open it in an editor. The command below will open the file in TextEdit, which comes with OS X:
 ```
-➜  telly-1.1.0.2.darwin-amd64 curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.toml
-➜  telly-1.1.0.2.darwin-amd64 open -e telly.config.toml
+➜  telly-1.1.0.5.darwin-amd64 curl -fLO https://github.com/tellytv/telly/wiki/files/examples/telly.config.toml
+➜  telly-1.1.0.5.darwin-amd64 open -e telly.config.toml
 ```
 
 [[/images/osx/editing.png|file open in editor]]
@@ -64,7 +64,7 @@ The first thing we will change is the [Web] section; for purposes of this how-to
 We need the local IP address of your Mac.  In your terminal, type `ifconfig | grep "inet "`:
 
 ```
-➜  telly-1.1.0.2.darwin-amd64 ifconfig | grep "inet "
+➜  telly-1.1.0.5.darwin-amd64 ifconfig | grep "inet "
 	inet 127.0.0.1 netmask 0xff000000
 	inet 192.168.1.61 netmask 0xffffff00 broadcast 192.168.1.255
 ```
@@ -102,8 +102,8 @@ Delete all the Source blocks EXCEPT for the "Custom" source, and enter your M3U 
 Save the file, go back to your terminal, and run telly.  You should see something like this:
 
 ```
-➜  telly-1.1.0.2.darwin-amd64 ./telly
-INFO[2018-08-30T20:34:02-05:00] telly is preparing to go live (version=1.1.0.2, branch=dev, revision=f1de7f04430f9f6d35ad7caf55d4d5360a1d681c)
+➜  telly-1.1.0.5.darwin-amd64 ./telly
+INFO[2018-08-30T20:34:02-05:00] telly is preparing to go live (version=1.1.0.5, branch=dev, revision=567f9062e94f32fd46bd6b82f10c1ac2e7f711c5)
 INFO[2018-08-30T20:34:02-05:00] Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts
 INFO[2018-08-30T20:34:46-05:00] Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED
 INFO[2018-08-30T20:41:50-05:00] Loaded 9881 channels into the lineup from
@@ -134,7 +134,7 @@ curl -fL "YOUR_M3U_URL" | gsed 's/ \(group-title=".*"\),/\n\1\n/' | egrep -i -e 
 
 Copy that over to your text editor, replace `YOUR_M3U_URL` with your M3U URL, and paste the whole thing into your terminal.  You should see something like this:
 ```
-➜  telly-1.1.0.2.darwin-amd64 curl -fL "http://irislinks.net:83/get.php?username=USER&password=PASS&type=m3u_plus&output=ts" | gsed 's/ \(group-title=".*"\),/\n\1\n/' | egrep -i -e "group-title" | sort | uniq
+➜  telly-1.1.0.5.darwin-amd64 curl -fL "http://irislinks.net:83/get.php?username=USER&password=PASS&type=m3u_plus&output=ts" | gsed 's/ \(group-title=".*"\),/\n\1\n/' | egrep -i -e "group-title" | sort | uniq
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100 2077k  100 2077k    0     0  45232      0  0:00:47  0:00:47 --:--:-- 43858
@@ -207,8 +207,8 @@ group-title="USA MOVIE NETWORKS" because this group name contains "MOVIE NETWORK
 Save the config file and run telly again:
 
 ```
-➜  telly-1.1.0.2.darwin-amd64 ./telly
-INFO[2018-08-31T12:54:07-05:00] telly is preparing to go live (version=1.1.0.2, branch=dev, revision=f1de7f04430f9f6d35ad7caf55d4d5360a1d681c)
+➜  telly-1.1.0.5.darwin-amd64 ./telly
+INFO[2018-08-31T12:54:07-05:00] telly is preparing to go live (version=1.1.0.5, branch=dev, revision=567f9062e94f32fd46bd6b82f10c1ac2e7f711c5)
 INFO[2018-08-31T12:54:07-05:00] Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts
 INFO[2018-08-31T12:54:08-05:00] Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED
 INFO[2018-08-31T12:54:29-05:00] Loaded 126 channels into the lineup from
