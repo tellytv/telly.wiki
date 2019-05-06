@@ -6,7 +6,7 @@ You will need:
 
 You should use an "m3uplus" file, not an "m3u" file.
 
-Typically this will be an iptv provider like Vaders or Area51 or Iris.  They vary somewhat, but typically you'll get a username/password and a URL from which to download your M3U file.
+Typically this will be an iptv provider like Area51 or Iris.  They vary somewhat, but typically you'll get a username/password and a URL from which to download your M3U file.
 
 There are free sources of iptv M3U files, and they should work as well.
 
@@ -18,7 +18,6 @@ Specific providers that probably work are:
 1. Eternal
 1. IrisTV
 1. Area51
-1. Vader [as of 10-4 changes on the Vader side have broken telly in some ways]
 
 ### A source for your EPG [electronic program guide] data.
 
@@ -38,7 +37,7 @@ Some users get around this by using a third-party supplier of EPG data, like ipt
 
 It should go without saying, but IPTV is not the most stable thing in the world.  For the most part these are internet streams of channels derived from non-legitimate sources, packaged and sold by outfits that are at risk of shutdown at any time.
 
-`telly` itself is software that presents this list of streams as the sort of hardware tuner that Plex is expecting to see for its Live TV feature.  Plex may make changes that affect this emulation.  IPTV providers may make changes that affect `telly` [Looking at you, Vader]. 
+`telly` itself is software that presents this list of streams as the sort of hardware tuner that Plex is expecting to see for its Live TV feature.  Plex may make changes that affect this emulation.  IPTV providers may make changes that affect `telly`.
 
 In short, if you are expecting an always-up, problem-free DVR experience in Plex, buy a HDHomeRun and a cable subscription.  If you are curious about what's going on behind the scenes, are happy with occasional downtime, and are open to figuring things out on your own and filling in possible blanks yourself, then `telly` is an option for you.
 

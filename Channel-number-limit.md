@@ -34,7 +34,7 @@ Of course, telly 1.0 and 1.1 provide [[filtering|Running Telly: Filtering]].
 
 Some providers allow one to edit the list of channels [usually it's by group] that are included in one's M3U file.
 
-Vader [via website], Area51 [via APK], and Iris [via website for some users] are some that allow this.
+Area51 [via APK], and Iris [via website for some users] are some that allow this.
 
 ### custom scripting or software
 

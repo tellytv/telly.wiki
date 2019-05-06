@@ -89,7 +89,7 @@ That `138.201.53.143` is the value we need [yours will probably be different].  
 In `nano`, use the arrow keys to navigate, make the change, and hit control-O and return to save the file.
 
 Next, configure a source.  There are two options:
-1. A known named source, which as of this writing is one of: "Vaders", "area51", "Iris", OR "IPTV-EPG"
+1. A known named source, which as of this writing is one of: "area51", "Iris", OR "IPTV-EPG"
 1. Any source that provides an M3UPLUS URL [or file] and maybe an EPG XML URL [or file].
 
 For purposes of this tutorial, I'll use an Iris account, but I'll configure it as a custom account since I'm expecting that everyone reading this has an iptv account that provides M3UPLUS and EPG links.

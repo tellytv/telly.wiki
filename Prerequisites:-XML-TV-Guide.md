@@ -24,15 +24,7 @@ then your provider is an XC provider, and you should be able to get EPG at:
 
    `EPG URL: http://server.net:9999/xmltv.php?username=${IPTVUSER}&password=${IPTVPASS}`
 
-Vaders, for example, gives you a totally different URL:
-
-   `M3U URL: http://vaders.tv/vget?username=${IPTVUSER}&password=${IPTVPASS}&vod=false&format=ts`
-
-   `EPG URL: http://vaders.tv/p2.xml`
-
-In some cases the EPG URL is to a gzipped file:
-
-   `EPG URL: http://vaders.tv/p2.xml.gz`
+In some cases the EPG URL is to a gzipped file.
 
 That's fine.  Telly can decompress it.
 

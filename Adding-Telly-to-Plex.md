@@ -138,4 +138,3 @@ You're done! Enjoy using `telly`. :-)
 Some things we've found that may be of use:
 
 * Plex requires particular information in the EPG to discern between movies and TV shows.  Some EPG does not provide those details, and Plex shows everything as a movie.  This is an issue between Plex and the EPG; telly is limited in its ability to address this.  Research is ongoing on ways to address this is future versions of telly; the solution will probably require a paid subscription to Schedules Direct, a source of EPG data.
-* Vader seem to have habit of including incorrect data in their EPG, notably in the date field where they put in things like "1999|2001" or random bits of text.  Fixes have been put in for some of these, but new cases may still come up.  This is Vader's problem, and telly can try to mask it, but as Vader finds new ways to break EPG, telly will need to adapt.  We can't predict capricious breakage.
