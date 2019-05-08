@@ -30,21 +30,56 @@ Telly will apply the regex in `Filter` to the field in `FilterKey`, allowing jus
 
 If `FilterRaw` is true, the regex is applied to the entire line, so if you want to write filters that span tags you can do that.  For example, say you want to include `tvg-id="channel.id" tvg-name="English.channel.name"` but not `tvg-id="channel.id" tvg-name="French.channel.name"`.  This provision is not often used.
 
+Take the example line above:
+```
+#EXTINF:-1 tvg-id="sky1.uk" tvg-name="UK SKY 1" tvg-logo="http://picon.helixhosting.ninja/25.png" group-title="UK ENTERTAINMENT",UK SKY 1
+http://irislinks.net:83/live/REDACTED/REDACTED/21074.ts
+```
+
+There are four fields that could go in the `FilterKey`:
+```
+tvg-id
+tvg-name
+tvg-logo
+group-title
+```
+
 As a ridiculous example, this:
 ```
-  Filter = "hbo.us"
+  Filter = "sky1.uk"
   FilterKey = "group-title"
   FilterRaw = false
 ```
-finds 0 channels, because there are no channels with "hbo.us" in the group-title tag, while this:
+finds 0 channels, because there are no channels with "sky1.uk" in the group-title tag, while this:
 ```
-  Filter = "hbo.us"
+  Filter = "sky1.uk"
+  FilterKey = "tvg-id"
+  FilterRaw = false
+```
+matches the channel above, because it has "sky1.uk" in the tvg-id line, and this:
+```
+  Filter = "sky1.uk"
   FilterKey = "group-title"
   FilterRaw = true
 ```
-Finds the 3 channels that have "hbo.us" anywhere in the M3U info line.
+Finds the channels that have "sky1.uk" anywhere in the M3U info line [because FilterRaw is turned on].
 
-By default it's going to apply the filter to `group-title`, and that's typically what people want to filter on.  They want all the movie channels, or the "UK ENTERTAINMENT" group, or that sort of thing.  Using the FilterRaw option makes filtering considerably more complex, because telly's filtering doesn't allow "NOT".  Using the RAW option can lead to many unintended matches that will be hard to account for. 
+By default it's going to apply the filter to `group-title`, and that's typically what people want to filter on.  They want all the movie channels, or the "UK ENTERTAINMENT" group, or that sort of thing.  Using the FilterRaw option makes filtering considerably more complex, because telly's filtering doesn't allow "NOT".  Using the RAW option can lead to many unintended matches that will be hard to account for.
+
+The simplest way to get just a list of specific channels is to filter on tvg-name:
+```
+  Filter = "TLC|HBO|Some News Channel|Discovery Investigation"
+  FilterKey = "tvg-name"
+  FilterRaw = false
+```
+
+This can still lead to some extra channels; for example imagine you had these two channels and you wanted the non-FHD one:
+```
+The Movie Channel
+The Movie Channel FHD
+```
+
+If you "The Movie Channel" in your filter, you'll get both.  They probably both have the same `tvg-id`, so you can't disambiguate them using that.  Depending on your specific channel names, you may run into situations like this.
 
 Telly uses the Go regex library, which is somewhat limited compared to some you may be used to [for example, I don't think my CD example above can be expressed in Go Regex]; however, for the purpose it typically works well.  Just think in terms of coming up with a list of things you want to include rather than trying to leverage things you want to leave behind.
 
@@ -52,7 +87,7 @@ As mentioned above, that vertical bar means "OR", so the example above reads as 
 
 ## Examples
 
-I'm using the test scripts mentioned at the end of this article.
+I'm using the test scripts mentioned at the end of this article.  Note that these test scripts, as of this writing, only support filtering on `group-title``.
 
 First let's get the unfiltered list of groups from my provider:
 ```
