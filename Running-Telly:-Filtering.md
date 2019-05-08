@@ -79,7 +79,7 @@ The Movie Channel
 The Movie Channel FHD
 ```
 
-If you "The Movie Channel" in your filter, you'll get both.  They probably both have the same `tvg-id`, so you can't disambiguate them using that.  Depending on your specific channel names, you may run into situations like this.
+If you add "The Movie Channel" to your filter, you'll get both.  They probably both have the same `tvg-id`, so you can't disambiguate them using that.  Depending on your specific channel names, you may run into situations like this.
 
 Telly uses the Go regex library, which is somewhat limited compared to some you may be used to [for example, I don't think my CD example above can be expressed in Go Regex]; however, for the purpose it typically works well.  Just think in terms of coming up with a list of things you want to include rather than trying to leverage things you want to leave behind.
 
