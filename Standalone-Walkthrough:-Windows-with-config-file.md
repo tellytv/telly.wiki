@@ -225,9 +225,9 @@ If `FilerRaw` was true, That filter would be applied to the entire line, not jus
 
 The filter shown above should pull in all the channels from:
 ```
-The group in your M3U called "UK MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
-The group in your M3U called "UK SPORTS NETWORKS" because this group name contains "UK SPORTS"
-The group in your M3U called "USA MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
+The M3U group "UK MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
+The M3U group "UK SPORTS NETWORKS" because this group name contains "UK SPORTS"
+The M3U group "USA MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
 ```
 Save the config file and run telly again:
 
