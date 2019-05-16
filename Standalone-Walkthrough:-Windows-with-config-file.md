@@ -223,11 +223,11 @@ Back in the config file, I'm going to uncomment the filtering lines and modify t
 That `Filter` means "Look for channels where group-title contains 'UK SPORTS' OR 'MOVIE NETWORKS'".
 If `FilerRaw` was true, That filter would be applied to the entire line, not just the `group-title`.
 
-This filter should pull in all the channels from:
+The filter shown above should pull in all the channels from:
 ```
-group-title="UK MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
-group-title="UK SPORTS NETWORKS" because this group name contains "UK SPORTS"
-group-title="USA MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
+The group in your M3U called "UK MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
+The group in your M3U called "UK SPORTS NETWORKS" because this group name contains "UK SPORTS"
+The group in your M3U called "USA MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
 ```
 Save the config file and run telly again:
 
