@@ -22,6 +22,7 @@
 - [[Unusual Configurations|Running Telly: Unusual Configurations]]
 - [[Windows Service|Running Telly: Windows Service]]
 - [[Linux Autostart|Running Telly: Autostart on Linux systems]]
+- [[Logs|Running Telly: Logging]]
 
 ### Master Branch: 1.0 ###
 - [[Standalone|Running Telly: Master Branch Standalone]]
