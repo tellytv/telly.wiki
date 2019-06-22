@@ -1,5 +1,7 @@
 Filtering in 1.0 and 1.1 involves creating a regular expression [or "regex"] that will include [or exclude in 1.0] entries from the input M3U to get it below 420 channels.
 
+If your requirements are to complex to be expressed in a telly filter, there are other ways to "filter" the channel list from your provider.  Some are discussed on the [channel number limit page](https://github.com/tellytv/telly/wiki/Channel-number-limit).
+
 An M3U is just a test file listing channels.  Each channel entry looks like this:
 
 ```
