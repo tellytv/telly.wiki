@@ -1,3 +1,5 @@
+You may have noticed this in your config file:
+
 ```
 # FFMpeg = true             # if this is uncommented, streams are buffered through ffmpeg; 
                             # ffmpeg must be installed and on your $PATH
