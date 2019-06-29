@@ -36,11 +36,11 @@ For other systems:
 
 [Download FFMpeg](https://ffmpeg.org/download.html)
 
-On Windows, install it in a directory with no spaces [i.e. `C:\ffmpeg` rather than `C:\Program Files\FFMpeg`]. 
+On Windows, install it in a directory with no spaces [i.e. `C:\ffmpeg` rather than `C:\Program Files\FFMpeg`].  As I write this, I cannot recall exactly why, just that it took a couple hours of troubleshooting to figure out that one user's problems were caused by this.  Spaces in paths are the work of the devil.  Avoid them.
 
 If your path is correctly configured, you will be able to open a terminal or command window and type "ffmpeg" to run it, without changing into any particular directory first.
 
-`apt` and `brew` will take care of that step for you.  On windows, you'll need to add the install directory to your path.
+`apt` and `brew` will take care of that for you.  On windows, you'll need to add the ffmpeg install directory to your path.
 
 If you are using docker, choose the `tellytv/telly:dev-ffmpeg` docker image.  FFMpeg is installed in that container.
 
@@ -55,6 +55,6 @@ FFMpeg = true             # if this is uncommented, streams are buffered through
 
 That's all you need do.  Restart telly [or its docker container] to get it to read the config file again and telly will send all streams through ffmpeg on the way to Plex.
 
-You can verify that telly is using ffmpeg by watching its logs.  There are examples of what the telly log looks like while playing a channel with and without ffmpeg in the Troubleshooting section of the wiki.
+You can verify that telly is using ffmpeg by watching its logs.  There are examples of what the telly log looks like while playing a channel [with](https://github.com/tellytv/telly/wiki/Success-with-curl%2C-ffmpeg-ON) and [without](https://github.com/tellytv/telly/wiki/Success-with-curl%2C-ffmpeg-OFF) ffmpeg in the Troubleshooting section of the wiki.
 
-https://github.com/tellytv/telly/wiki/Success-with-curl%2C-ffmpeg-OFF
+
