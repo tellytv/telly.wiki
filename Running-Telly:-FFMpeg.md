@@ -18,6 +18,8 @@ With FFMpeg enabled, Telly will retrieve the stream and run it through FFMpeg on
 
 # What do I have to do to turn FFMpeg on?
 
+## Install it [for non-docker situations]
+
 First, install FFMpeg and ensure it is in your system path.
 
 On Ubuntu linux, just open a terminal and type:
@@ -38,13 +40,21 @@ For other systems:
 
 On Windows, install it in a directory with no spaces [i.e. `C:\ffmpeg` rather than `C:\Program Files\FFMpeg`].  As I write this, I cannot recall exactly why, just that it took a couple hours of troubleshooting to figure out that one user's problems were caused by this.  Spaces in paths are the work of the devil.  Avoid them.
 
+## Add it to your system path
+
 If your path is correctly configured, you will be able to open a terminal or command window and type "ffmpeg" to run it, without changing into any particular directory first.
 
-`apt` and `brew` will take care of that for you.  On windows, you'll need to add the ffmpeg install directory to your path.
+`apt` and `brew` will take care of that for you.  On windows, you'll need to add the ffmpeg `bin` directory to your path.  By that I mean the directory where `ffmpeg.exe` in located.  If you download one of the standard Windows ZIP files from ffmpeg.org and uncompress it, that's the `bin` directory underneath the main directory.
+
+Here's a [detailed walkthrough on installing ffmpeg in Windows](http://blog.gregzaal.com/how-to-install-ffmpeg-on-windows/).  It covers downloading, uncompressing, setting up the path, and verifying that it works.
+
+## Chose the right Docker image [if using Docker]
 
 If you are using docker, choose the `tellytv/telly:dev-ffmpeg` docker image.  FFMpeg is installed in that container.
 
 [[Choosing a Docker Image]]
+
+## Enable ffmpeg in the config
 
 Then, in your config, uncomment the FFMpeg line:
 ```
@@ -52,6 +62,8 @@ FFMpeg = true             # if this is uncommented, streams are buffered through
                             # ffmpeg must be installed and on your $PATH
                             # if you want to use this with Docker, be sure you use the correct docker image
 ```
+
+## Enjoy living that ffmpeg life
 
 That's all you need do.  Restart telly [or its docker container] to get it to read the config file again and telly will send all streams through ffmpeg on the way to Plex.
 
