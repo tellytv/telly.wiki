@@ -20,7 +20,21 @@ With FFMpeg enabled, Telly will retrieve the stream and run it through FFMpeg on
 
 # What do I have to do to turn FFMpeg on?
 
-## Install it [for non-docker situations]
+There are two steps:
+
+## Step 1: ensure it's installed
+
+## Using docker?
+
+If you are using docker, choose the `tellytv/telly:dev-ffmpeg` docker image.  FFMpeg is installed in that container.
+
+[[Choosing a Docker Image]]
+
+Go to Step 2.
+
+## Running telly as a standalone app?
+
+### Install ffmpeg.
 
 First, install FFMpeg and ensure it is in your system path.
 
@@ -42,7 +56,7 @@ For other systems:
 
 On Windows, install it in a directory with no spaces [i.e. `C:\ffmpeg` rather than `C:\Program Files\FFMpeg`].  As I write this, I cannot recall exactly why, just that it took a couple hours of troubleshooting to figure out that one user's problems were caused by this.  Spaces in paths are the work of the devil.  Avoid them.
 
-## Add it to your system path
+### Add ffmpeg to your system path
 
 If your path is correctly configured, you will be able to open a terminal or command window and type "ffmpeg" to run it, without changing into any particular directory first.
 
@@ -50,13 +64,7 @@ If your path is correctly configured, you will be able to open a terminal or com
 
 Here's a [detailed walkthrough on installing ffmpeg in Windows](http://blog.gregzaal.com/how-to-install-ffmpeg-on-windows/).  It covers downloading, uncompressing, setting up the path, and verifying that it works.
 
-## Chose the right Docker image [if using Docker]
-
-If you are using docker, choose the `tellytv/telly:dev-ffmpeg` docker image.  FFMpeg is installed in that container.
-
-[[Choosing a Docker Image]]
-
-## Enable ffmpeg in the config
+## Step 2: Enable ffmpeg in the config
 
 Then, in your config, uncomment the FFMpeg line:
 ```
