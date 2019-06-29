@@ -54,3 +54,5 @@ FFMpeg = true             # if this is uncommented, streams are buffered through
 ```
 
 That's all you need do.  Restart telly [or its docker container] to get it to read the config file again and telly will send all streams through ffmpeg on the way to Plex.
+
+You can verify that telly is using ffmpeg by watching its logs.  There are examples of what the telly log looks like while playing a channel with and without ffmpeg in the Troubleshooting section of the wiki.
