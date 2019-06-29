@@ -62,7 +62,7 @@ If your path is correctly configured, you will be able to open a terminal or com
 
 `apt` and `brew` will take care of that for you.  On windows, you'll need to add the ffmpeg `bin` directory to your path.  By that I mean the directory where `ffmpeg.exe` in located.  If you download one of the standard Windows ZIP files from ffmpeg.org and uncompress it, that's the `bin` directory underneath the main directory.
 
-Here's a [detailed walkthrough on installing ffmpeg in Windows](http://blog.gregzaal.com/how-to-install-ffmpeg-on-windows/).  It covers downloading, uncompressing, setting up the path, and verifying that it works.
+Here's a [detailed walkthrough on installing ffmpeg in Windows](http://blog.gregzaal.com/how-to-install-ffmpeg-on-windows/).  It covers downloading, uncompressing, and setting up the path.
 
 ## Step 2: Enable ffmpeg in the config
 
