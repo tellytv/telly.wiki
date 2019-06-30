@@ -1,3 +1,5 @@
+WORK IN PROGRESS COLLECTING MY BUILD NOTES
+
 ```
 git clone https://github.com/tellytv/telly -b database-and-api
 cd telly
