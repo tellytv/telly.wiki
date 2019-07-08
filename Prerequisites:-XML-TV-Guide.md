@@ -2,6 +2,8 @@ Plex needs program information to display in the guide.  A channel without guide
 
 Telly 1.1 will republish an EPG, filtered and named so that all channels with EPG automatch in Plex, but it needs an input to filter.
 
+NOTE: telly 1.1 only updates the EPG on startup, so to keep your EPG up to date you'll need to restart it periodically.  The period depends entirely on how much EPG your provider gives you at a time.
+
 There are a few possible sources for this data.
 
 1. [Your IPTV provider.](https://github.com/tellytv/telly/wiki/Prerequisites%3A-XML-TV-Guide/#your-iptv-provider)
