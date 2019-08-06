@@ -1,4 +1,4 @@
-You should probably be using version 1.1; 1.0 hasn't seen any development is a very long time.
+# You should probably be using version 1.1; 1.0 hasn't seen any development is a very long time.
 
 Rather than describe the general case and leave it to you to figure out how it applies to your situation, we will walk through a very specific setup, watch the system work, and then discuss how you can change it to match your specific situation.
 
