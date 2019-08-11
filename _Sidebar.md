@@ -7,6 +7,7 @@
 ## Prerequisites ##
 - [[Prerequisites|Prerequisites: Presumptions]]
 - [[IPTV requirements|Prerequisites: IPTV Account]]
+    - [[IPTV problem cases|Prerequisites: IPTV problem cases]]
 - [[XML-TV requirements|Prerequisites: XML-TV Guide]]
 - [[Only Plex|Prerequisites: Only Plex Supported]]
 
