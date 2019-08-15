@@ -292,6 +292,8 @@ VIP USA ENTERTAINMENT
 The expressions are all linked by the OR operator, since we want groups where any of those things match.
 
 
+## Now you can pick up anything
+
 Hopefully this provides some guidance on how the filtering works.
 
 ONE BIG CAVEAT:
