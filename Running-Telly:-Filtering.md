@@ -271,6 +271,8 @@ USA MOVIE NETWORKS
 USA NEWS NETWORKS
 VIP USA ENTERTAINMENT
 ```
+### What are those filter components doing?
+
 `LOCAL NETWORKS`: we want all the local network groups, so this works
 
 `ESPN`: There is only one group with "ESPN" in the name
@@ -279,13 +281,13 @@ VIP USA ENTERTAINMENT
 
 `UK D`: only one group contains "UK, then space, then D"
 
-` ENTERTAINMENT`: we want both the groups that contain "A space, then ENTERTAINMENT"
+`[SPACE]ENTERTAINMENT`: we want both the groups that contain "A space, then ENTERTAINMENT"
 
-` MOVIE NETWORKS`: as above
+`[SPACE]MOVIE NETWORKS`: we want both the groups that contain "A space, then MOVIE NETWORKS"
 
 `USA NEWS NETWORKS`: full group name
 
-`VIP USA ENTERTAINMENT`: as above
+`VIP USA ENTERTAINMENT`: full group name
 
 The expressions are all linked by the OR operator, since we want groups where any of those things match.
 
