@@ -44,7 +44,7 @@ That `192.168.1.61` is the value we need [yours will probably be different].  Ch
 ```
 
 Next, configure a source.  There are two options:
-1. A known named source, which as of this writing is one of: "Vaders", "area51", "Iris", OR "IPTV-EPG"
+1. A known named source, which as of this writing is one of: "area51", "Iris", OR "IPTV-EPG"
 1. Any source that provides an M3UPLUS URL [or file] and maybe an EPG XML URL [or file].
 
 For purposes of this tutorial, I'll use an Iris account, but I'll configure it as a custom account since I'm expecting that everyone reading this has an iptv account that provides M3UPLUS and EPG links.
@@ -92,11 +92,11 @@ Now run that shell script:
 ```
 ➜  telly-docker ./telly-docker.sh
 750693b91325bb9e3092002642ca04b5e7c7c3875f852d496491123e1bb7e116
-time="2018-09-03T00:34:22Z" level=info msg="telly is preparing to go live (version=, branch=, revision=)"
-time="2018-09-03T00:34:22Z" level=info msg="Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts"
-time="2018-09-03T00:34:23Z" level=info msg="Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED"
-time="2018-09-03T00:34:34Z" level=info msg="Loaded 9798 channels into the lineup from "
-time="2018-09-03T00:34:34Z" level=panic msg="telly has loaded more than 420 channels (9798) into the lineup. Plex does not deal well with more than this amount and will more than likely hang when trying to fetch channels. You must use regular expressions to filter out channels. You can also start another Telly instance."
+time="2019-06-13T22:29:33Z" level=info msg="telly is preparing to go live (version=1.1.0.6, branch=dev, revision=741108cd2100cf9f4d3a13f771d1ebe5132baae6)"
+time="2019-06-13T22:29:33Z" level=info msg="Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts"
+time="2019-06-13T22:29:42Z" level=info msg="Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED"
+time="2019-06-13T22:30:12Z" level=info msg="Loaded 9798 channels into the lineup from "
+time="2019-06-13T22:30:12Z" level=panic msg="telly has loaded more than 420 channels (9798) into the lineup. Plex does not deal well with more than this amount and will more than likely hang when trying to fetch channels. You must use regular expressions to filter out channels. You can also start another Telly instance."
 panic: (*logrus.Entry) (0xbc9da0,0xc4200920f0)
 ```
 
@@ -189,26 +189,25 @@ If `FilerRaw` was true, That filter would be applied to the entire line, not jus
 
 This filter should pull in all the channels from:
 ```
-group-title="UK MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
-group-title="UK SPORTS NETWORKS" because this group name contains "UK SPORTS"
-group-title="USA MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
+the group "UK MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
+the group "UK SPORTS NETWORKS" because this group name contains "UK SPORTS"
+the group "USA MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
 ```
 Save the config file and run the shell script again.
 
 ```
 ➜  telly-docker ./telly-docker.sh
-c9fa12f01949167fb43c015703c0cf0cb21875375492f3b84945eecbe27a24fd
-time="2018-09-03T00:38:04Z" level=info msg="telly is preparing to go live (version=, branch=, revision=)"
-time="2018-09-03T00:38:04Z" level=info msg="Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts"
-time="2018-09-03T00:38:05Z" level=info msg="Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED"
-time="2018-09-03T00:38:15Z" level=info msg="Loaded 120 channels into the lineup from "
-time="2018-09-03T00:38:15Z" level=info msg="telly is live and on the air!"
-time="2018-09-03T00:38:15Z" level=info msg="Broadcasting from http://0.0.0.0:6077/"
-time="2018-09-03T00:38:15Z" level=info msg="EPG URL: http://0.0.0.0:6077/epg.xml"
+750693b91325bb9e3092002642ca04b5e7c7c3875f852d496491123e1bb7e116
+time="2019-06-13T22:29:33Z" level=info msg="telly is preparing to go live (version=1.1.0.6, branch=dev, revision=741108cd2100cf9f4d3a13f771d1ebe5132baae6)"
+time="2019-06-13T22:29:33Z" level=info msg="Loading M3U from http://irislinks.net:83/get.php?username=REDACTED&password=REDACTED&type=m3u_plus&output=ts"
+time="2019-06-13T22:29:42Z" level=info msg="Loading XMLTV from http://irislinks.net:83/xmltv.php?username=REDACTED&password=REDACTED"
+time="2019-06-13T22:30:12Z" level=info msg="Loaded 120 channels into the lineup from "
+time="2019-06-13T22:30:12Z" level=info msg="Broadcasting from http://0.0.0.0:6077/"
+time="2019-06-13T22:30:12Z" level=info msg="EPG URL: http://0.0.0.0:6077/epg.xml"
 ```
 Now those 9798 channels have been filtered down to 120.
 
-This will be an iterative process for you to come up with the regex that includes all the channels you're interested in.
+This will be an iterative process for you to come up with the regex that includes all the channels you're interested in.  There is more discussion of filtering [here](https://github.com/tellytv/telly/wiki/Running-Telly%3A-Filtering).
 
 >One place to learn more about regex is [Regex One](https://regexone.com).
 

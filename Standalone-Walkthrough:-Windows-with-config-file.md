@@ -128,7 +128,7 @@ That `10.211.55.23` is the value we need [yours will be different].  Change the 
 ```
 
 Next, configure a source.  There are two options:
-1. A known named source, which as of this writing is one of: "Vaders", "area51", "Iris", OR "IPTV-EPG"
+1. A known named source, which as of this writing is one of: "area51", "Iris", OR "IPTV-EPG"
 1. Any source that provides an M3UPLUS URL [or file] and maybe an EPG XML URL [or file].
 
 For purposes of this tutorial, I'll use an Iris account, but I'll configure it as a custom account since I'm expecting that everyone reading this has an iptv account that provides M3UPLUS and EPG links.
@@ -223,11 +223,11 @@ Back in the config file, I'm going to uncomment the filtering lines and modify t
 That `Filter` means "Look for channels where group-title contains 'UK SPORTS' OR 'MOVIE NETWORKS'".
 If `FilerRaw` was true, That filter would be applied to the entire line, not just the `group-title`.
 
-This filter should pull in all the channels from:
+The filter shown above should pull in all the channels from:
 ```
-group-title="UK MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
-group-title="UK SPORTS NETWORKS" because this group name contains "UK SPORTS"
-group-title="USA MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
+The M3U group "UK MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
+The M3U group "UK SPORTS NETWORKS" because this group name contains "UK SPORTS"
+The M3U group "USA MOVIE NETWORKS" because this group name contains "MOVIE NETWORKS"
 ```
 Save the config file and run telly again:
 

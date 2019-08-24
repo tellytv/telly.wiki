@@ -2,6 +2,8 @@ Plex needs program information to display in the guide.  A channel without guide
 
 Telly 1.1 will republish an EPG, filtered and named so that all channels with EPG automatch in Plex, but it needs an input to filter.
 
+NOTE: telly 1.1 only updates the EPG on startup, so to keep your EPG up to date you'll need to restart it periodically.  The period depends entirely on how much EPG your provider gives you at a time.
+
 There are a few possible sources for this data.
 
 1. [Your IPTV provider.](https://github.com/tellytv/telly/wiki/Prerequisites%3A-XML-TV-Guide/#your-iptv-provider)
@@ -24,15 +26,7 @@ then your provider is an XC provider, and you should be able to get EPG at:
 
    `EPG URL: http://server.net:9999/xmltv.php?username=${IPTVUSER}&password=${IPTVPASS}`
 
-Vaders, for example, gives you a totally different URL:
-
-   `M3U URL: http://vaders.tv/vget?username=${IPTVUSER}&password=${IPTVPASS}&vod=false&format=ts`
-
-   `EPG URL: http://vaders.tv/p2.xml`
-
-In some cases the EPG URL is to a gzipped file:
-
-   `EPG URL: http://vaders.tv/p2.xml.gz`
+In some cases the EPG URL is to a gzipped file.
 
 That's fine.  Telly can decompress it.
 

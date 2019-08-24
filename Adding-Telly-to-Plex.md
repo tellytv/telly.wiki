@@ -48,7 +48,9 @@ You may have an XMLTV EPG source.  This source could be:
 
 If you're using XMLTV EPG, its is *STRONGLY RECOMMENDED* that you use telly's own EPG [which of course implies that telly 1.1 is also *STRONGLY RECOMMENDED*].  If you do so, the EPG will contain only those channels that are in your lineup, and in all likelihood all the channels will automatically match.  Channels that don't automatically match have no EPG and won't work with Plex anyway.  Plex *requires* EPG to show a channel in the grid.
 
-If you use any other XML EPG, you'll *most likely* have to match all the channels manually as described n the next section.
+NOTE: Telly 1.1 updates the EPG only when it starts up, so to keep your guide up-to-date you'll need to restart telly periodically.
+
+If you use any other XML EPG, you'll *most likely* have to match all the channels manually as described in the next section.
 
 In the initial EPG setup, click that orange text "Have an XMLTV guide..."
 
@@ -138,4 +140,3 @@ You're done! Enjoy using `telly`. :-)
 Some things we've found that may be of use:
 
 * Plex requires particular information in the EPG to discern between movies and TV shows.  Some EPG does not provide those details, and Plex shows everything as a movie.  This is an issue between Plex and the EPG; telly is limited in its ability to address this.  Research is ongoing on ways to address this is future versions of telly; the solution will probably require a paid subscription to Schedules Direct, a source of EPG data.
-* Vader seem to have habit of including incorrect data in their EPG, notably in the date field where they put in things like "1999|2001" or random bits of text.  Fixes have been put in for some of these, but new cases may still come up.  This is Vader's problem, and telly can try to mask it, but as Vader finds new ways to break EPG, telly will need to adapt.  We can't predict capricious breakage.

@@ -1,3 +1,5 @@
+# You should probably be using version 1.1; 1.0 hasn't seen any development is a very long time.
+
 All platforms basically works the same way; primarily the differences will be around how the parameters are specified.
 
 ```

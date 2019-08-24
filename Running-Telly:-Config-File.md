@@ -35,8 +35,7 @@ If you are running Windows, copy-pasting that URL [only the URL] into your web b
 # THIS SECTION IS REQUIRED ########################################################################
 [IPTV]
   Streams = 1               # number of simultaneous streams that telly virtual tuner will provide
-                            # This is often 1, but is set by your iptv provider; for example, 
-                            # Vaders provides 5
+                            # This is often 1, but is set by your iptv provider
   Starting-Channel = 10000  # When telly assigns channel numbers it will start here
   XMLTV-Channels = true     # if true, any channel numbers specified in your M3U file will be used.
 # FFMpeg = true             # if this is uncommented, streams are buffered through ffmpeg; 
@@ -58,7 +57,7 @@ If you are running Windows, copy-pasting that URL [only the URL] into your web b
 # THIS SECTION IS OPTIONAL ========================================================================
 #[SchedulesDirect]           # If you have a Schedules Direct account, fill in details and then
                              # UNCOMMENT THIS SECTION
-#  Username = ""             # This is under construction; Vader is the only provider
+#  Username = ""             # This is under construction; There is no provider
 #  Password = ""             # that works with it fully at this time
 
 # AT LEAST ONE SOURCE IS REQUIRED #################################################################
@@ -66,7 +65,7 @@ If you are running Windows, copy-pasting that URL [only the URL] into your web b
 # NONE OF THESE EXAMPLES WORK AS-IS; IF YOU DON'T CHANGE IT, DELETE IT ############################
 [[Source]]
   Name = ""                 # Name is optional and is used mostly for logging purposes
-  Provider = "Vaders"       # named providers currently supported are "Vaders", "area51", "Iris"
+  Provider = "Iris"         # named providers currently supported are "area51" and "Iris"
 # IF YOUR PROVIDER IS NOT ONE OF THE ABOVE, CONFIGURE IT AS A "Custom" PROVIDER; SEE BELOW
   Username = "YOUR_IPTV_USERNAME"
   Password = "YOUR_IPTV_PASSWORD"

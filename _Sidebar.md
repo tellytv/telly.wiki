@@ -7,6 +7,7 @@
 ## Prerequisites ##
 - [[Prerequisites|Prerequisites: Presumptions]]
 - [[IPTV requirements|Prerequisites: IPTV Account]]
+    - [[IPTV problem cases|Prerequisites: IPTV problem cases]]
 - [[XML-TV requirements|Prerequisites: XML-TV Guide]]
 - [[Only Plex|Prerequisites: Only Plex Supported]]
 
@@ -22,6 +23,8 @@
 - [[Unusual Configurations|Running Telly: Unusual Configurations]]
 - [[Windows Service|Running Telly: Windows Service]]
 - [[Linux Autostart|Running Telly: Autostart on Linux systems]]
+- [[Logs|Running Telly: Logging]]
+- [[TVHeadend with 1.1]]
 
 ### Master Branch: 1.0 ###
 - [[Standalone|Running Telly: Master Branch Standalone]]

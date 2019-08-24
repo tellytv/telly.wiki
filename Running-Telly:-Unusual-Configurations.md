@@ -22,4 +22,5 @@ Playback seems flaky, half the time it works but other half it gives the usual n
 
 ## telly in the datacenter with VPN:
 
-TBD
+_This heading was added as a placeholder for the situation where the IPTV provider connection had to be over a VPN.  We've yet to see a situation where that's required or wanted, until recently with one user.  Perhaps that user will provide details on any solution they find._
+
