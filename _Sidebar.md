@@ -55,6 +55,7 @@
     - [[NAS - Generic|Docker Walkthrough: NAS with config file]]
 - [[Filtering|Running Telly: Filtering]]
 - [[Config File|Running Telly: Config File]]
+- [[Config File Generator|Running Telly: Config File Generator]]
 - [[FFMpeg|Running Telly: FFMpeg]]
 - [[EPG Update|Running Telly: updating EPG]]
 ### Telly - TNG: 1.5 ###
