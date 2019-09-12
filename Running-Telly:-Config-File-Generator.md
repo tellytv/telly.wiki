@@ -5,7 +5,7 @@ First, download a copy of the script:
 curl -fLO https://github.com/tellytv/telly/wiki/files/scripts/config-gen.py
 ```
 Then run the script and answer the questions:
-```bash
+```
 ➜ python config-gen.py
 We're going to generate a Telly config file.
 
