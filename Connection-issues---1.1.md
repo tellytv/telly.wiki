@@ -19,3 +19,8 @@ Another way to work around the second case is to enable FFMpeg in your setup [1.
 Some things that can cause telly to fail while VLC works.
 * Different networks: Often, VLC is being run on your home network and Plex/telly are in a remote datacenter.  It's unlikely that the provider is blocking connections from some home network, but many providers block connections from various data centers
 * Special characters in the URL: We saw a case where a user had a `%` in their password.  VLC on Windows encoded that so the URL worked, but VLC on Mac OS X and telly on the remote machine didn't, which resulted in an incomplete URL being loaded, which resulted in the "Unauthorized" message from the provider.
+
+### Examples:
+
+* [[Success with curl, ffmpeg OFF]]
+* [[Success with curl, ffmpeg ON]]
