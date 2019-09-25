@@ -102,3 +102,9 @@ M3U `tvg-id="1.smoothstreams.tv"` DOES NOT MATCH EPG `id="I207.59976.zap2it.com"
 This isn't something telly can reasonably do anything about. If you find yourself in this situation, you will likely have to use the provider EPG directly in Plex and manually match channels.
 
 Telly 1.5 addresses this by allowing you to manually select which EPG channel goes with which video stream.
+
+### Why does my EPG become empty after a couple days or so?
+
+Telly 1.1 only retrieves guide data when it starts up, so depending on how much guide data your provider sends, Plex will eventually run out.  You can refresh the guide information from the provider by restarting Plex, then in some cases refreshing the guide in Plex.
+
+Some have also reported problems along these lines in Plex with http-URL-based EPG; Plex seems to behave better with file-based EPG in the larger channel list case.
