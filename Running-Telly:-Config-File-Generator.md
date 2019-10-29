@@ -25,7 +25,7 @@ IPTV Provider M3U URL: https://raw.githubusercontent.com/freearhey/iptv/master/c
 IPTV Provider EPG URL: http://epg.streamstv.me/epg/guide-usa.xml.gz
 How many simultaneous connections does your IPTV provider allow? 2
 The IP address of this machine is: 192.168.1.203
-Is telly running on this machine? (y/n): y
+Is this the IP where Plex is going to find telly? (y/n): y
 
 Cool.
 
@@ -33,7 +33,7 @@ Running telly on the default port [6077]? (y/n): n
 
 Which port do you want to use? 6088
 Filter: USA|UK
-USe default options for other filter details [most likely yes]? (y/n): y
+Use default options for other filter details [most likely yes]? (y/n): y
 
 Cool.
 
@@ -77,3 +77,11 @@ Cool.
 All done.
 ```
 The config file will be generated in the same directory as the script.
+
+Note: the generated config file will always have FFMPEG enabled.  If you want to disable FFMPEG, open the file with a text editor and **delete** this line:
+
+```
+  FFMpeg = true
+```
+
+**Don't set it to "false".  DELETE IT.**

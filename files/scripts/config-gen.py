@@ -35,6 +35,15 @@ def is_valid_ipv4_address(address):
 
     return True
 
+def is_url_or_path(url):
+    if is_url(url):
+        return test_url(url)
+    else:
+        return open(sys.argv[1])
+
+def is_url(url):
+    return p.urlparse(url).scheme in ('http', 'https',)
+
 def test_url(url):
     try:
         request = req.Request(url)
@@ -85,8 +94,8 @@ empty_string = ""
 ffmpeg_on = "FFMpeg = true"
 ffmpeg_off = empty_string
 
-# "http://irislinks.net:83/get.php?username=82995241&password=87275074&type=m3u_plus&output=ts"
-# "http://irislinks.net:83/xmltv.php?username=82995241&password=87275074"
+# "http://irislinks.net:83/get.php?username=11111111&password=22222222&type=m3u_plus&output=ts"
+# "http://irislinks.net:83/xmltv.php?username=11111111&password=22222222"
 
 disc_vars   = { 'disc-device-auth': "telly123", 'disc-device-id': 12345678, 'disc-device-uuid': "", 'disc-device-firmware-name': "hdhomeruntc_atsc", 'disc-device-firmware-version': "20150826", 'disc-device-friendly-name': "telly", 'disc-device-manufacturer': "silicondust" , 'disc-device-model-number': "hdtc-2us", 'disc-ssdp': "true" }
 iptv_vars   = { 'iptv-streams': 1, 'iptv-starting-channel': 10000, 'iptv-xmltv-channels': "true", 'iptv-ffmpeg': ffmpeg_on }
@@ -95,7 +104,7 @@ web_vars    = { 'web-base': my_ip, 'web-listen': "0.0.0.0", 'web-port': 6077 }
 source_vars = { 'source-name': "TellyTV", 'source-provider': "Custom", 'source-m3u': "IPTV_M3U", 'source-epg': "IPTV_M3U", 'source-filter': "UNDEFINED_FILTER", 'source-filterkey': "group-title", 'source-filterraw': "false", 'source-sort': "group-title" }
 
 print("We're going to generate a Telly config file. \r\n\r\n\
-You will need: \r\n\
+You will need these bits of information: \r\n\
     1. An M3U URL or file path \r\n\
     2. An EPG URL or file path \r\n\
     3. How many simultaneous streams your IPTV provider allows \r\n\
@@ -109,8 +118,21 @@ else:
     print("I am sorry, but I cannot continue.")
     exit()
 
+if yes_or_no("Are you using file paths? "):
+    print("IMPORTANT! \r\n\r\n\
+    If you're planning to use a file path for the m3u and/or epg.xml, \r\n\
+    those paths will need to be as they are going to appear to telly. \r\n\
+    If you're running telly in a docker, this is almost certainly \r\n\
+    going to be different from the path where it is located on the \r\n\
+    host system.  That's all dependent on your volume mapping in the \r\n\
+    telly docker container. \r\n\
+    Be sure to keep this in mind. \r\n\
+    \r\n")
+else:
+    print("Cool.\n")
+
 while True:
-    m3u_url = input("IPTV Provider M3U URL: " )
+    m3u_url = input("IPTV Provider M3U URL or path: " )
 
     if test_url(m3u_url):
         source_vars['source-m3u'] = m3u_url
@@ -119,7 +141,7 @@ while True:
         print("Error! That's not a URL. Try again.")
 
 while True:
-    epg_url = input("IPTV Provider EPG URL: " )
+    epg_url = input("IPTV Provider EPG URL or path: " )
 
     if test_url(epg_url):
         source_vars['source-epg'] = epg_url
@@ -140,7 +162,7 @@ while True:
 
 print("The IP address of this machine is: " + my_ip)
 
-if yes_or_no("Is telly running on this machine? "):
+if yes_or_no("Is this the IP where Plex is going to find telly? "):
     print("Cool.\n")
 else:
     while True:
@@ -150,6 +172,11 @@ else:
             break
         else:
             print("Error! That's not an IP. Try again.")
+
+if yes_or_no("Do you want to turn ffmpeg buffering OFF? "):
+    iptv_vars['iptv-ffmpeg'] = ffmpeg_off
+else:
+    print("Cool.\n")
 
 if yes_or_no("Running telly on the default port [6077]? "):
     print("Cool.\n")
@@ -173,7 +200,7 @@ while True:
     else:
         print("Error! That's not a valid regex. Try again.")
 
-if yes_or_no("USe default options for other filter details [most likely yes]? "):
+if yes_or_no("Use default options for other filter details [most likely yes]? "):
     print("Cool.\n")
 else:
     if yes_or_no("Filtering on default tag [group-title]? "):
