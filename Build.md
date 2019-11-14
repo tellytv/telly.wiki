@@ -36,3 +36,8 @@ Builds the executable with no version information.
 make build
 ```
 Builds the exe WITH version.
+
+
+```
+go get github.com/tellytv/telly && cd $GOPATH/src/github.com/tellytv/telly && git checkout database-and-api && dep ensure && go run *.go
+```
