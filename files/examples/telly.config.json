@@ -26,22 +26,6 @@
   "Source": [
     {
       "Name": "",
-      "Provider": "Iris",
-      "Username": "YOUR_IPTV_USERNAME",
-      "Password": "YOUR_IPTV_PASSWORD",
-      "Filter": "YOUR_FILTER_REGULAR_EXPRESSION",
-      "FilterKey": "group-title",
-      "FilterRaw": false,
-      "Sort": "group-title"
-    },
-    {
-      "Name": "",
-      "Provider": "IPTV-EPG",
-      "Username": "M3U-Identifier",
-      "Password": "XML-Identifier"
-    },
-    {
-      "Name": "",
       "Provider": "Custom",
       "M3U": "http://myprovider.com/playlist.m3u",
       "EPG": "http://myprovider.com/epg.xml",

@@ -22,24 +22,6 @@
 }
 
 "Source" = {
-  "Filter" = "YOUR_FILTER_REGULAR_EXPRESSION"
-  "FilterKey" = "group-title"
-  "FilterRaw" = false
-  "Name" = ""
-  "Password" = "YOUR_IPTV_PASSWORD"
-  "Provider" = "Iris"
-  "Sort" = "group-title"
-  "Username" = "YOUR_IPTV_USERNAME"
-}
-
-"Source" = {
-  "Name" = ""
-  "Password" = "XML-Identifier"
-  "Provider" = "IPTV-EPG"
-  "Username" = "M3U-Identifier"
-}
-
-"Source" = {
   "EPG" = "http://myprovider.com/epg.xml"
   "Filter" = "YOUR_FILTER_REGULAR_EXPRESSION"
   "FilterKey" = "group-title"
