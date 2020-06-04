@@ -133,6 +133,8 @@ Next, configure a source.  There are two options:
 
 For purposes of this tutorial, I'll use an Iris account, but I'll configure it as a custom account since I'm expecting that everyone reading this has an iptv account that provides M3UPLUS and EPG links.
 
+The custom sources are now all out of date; you should use “Custom” in all cases now.
+
 **Make sure that you are using an M3UPLUS file or link, not an M3U.**
 
 Delete all the Source blocks EXCEPT for the "Custom" source, and enter your M3U and EPG URLs.  Comment out the four filter-related lines:
