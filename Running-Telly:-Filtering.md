@@ -291,6 +291,16 @@ VIP USA ENTERTAINMENT
 
 The expressions are all linked by the OR operator, since we want groups where any of those things match.
 
+## Configuring no filtering at all
+
+Just remove or comment out all the filter-related tags:
+
+```
+  Filter
+  FilterKey
+  FilterRaw
+```
+
 
 ## Now you can pick up anything
 
