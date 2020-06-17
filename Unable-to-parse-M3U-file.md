@@ -11,6 +11,6 @@ INFO[2020-05-29T16:08:59Z] Broadcasting from http://0.0.0.0:6077/
 INFO[2020-05-29T16:08:59Z] EPG URL: http://0.0.0.0:6077/epg.xml
 ```
 
-The single most common cause of this is that you haven't changed the default filter in the config file, or you're configuring a filter one tags that don't exist in your m3u.
+The single most common cause of this is that you haven't changed the default filter in the config file, or you're configuring a filter on tags that don't exist in your m3u.
 
 If it's not that, verify that your M3U meets [telly's expectations](https://github.com/tellytv/telly/wiki/Prerequisites%3A-IPTV-Account). 
