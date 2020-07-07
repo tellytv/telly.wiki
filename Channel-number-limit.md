@@ -18,6 +18,10 @@ Both of these provide EPG data as well, and both cost money.  They each have dif
 
 Both of these provide an URL to retrieve the edited m3u, or you can retrieve and save the file.
 
+[M3U4U](https://m3u4u.com)
+
+A donations-accepted version of the above.  Allows all the typical editing features, has some EPG available.
+
 ### standalone editing programs
 
 A web search turns up many programs that allow one to edit m3u playlists; it seems most are for Windows.
@@ -33,8 +37,6 @@ Of course, telly 1.0 and 1.1 provide [[filtering|Running Telly: Filtering]].
 ### bouquet editing at provider
 
 Some providers allow one to edit the list of channels [usually it's by group] that are included in one's M3U file.
-
-Area51 [via APK], and Iris [via website for some users] are some that allow this.
 
 ### custom scripting or software
 
