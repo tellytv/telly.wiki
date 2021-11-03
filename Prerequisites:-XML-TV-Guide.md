@@ -40,9 +40,9 @@ That's fine.  Telly can decompress it.
 
 [https://xtream-editor.com/](https://xtream-editor.com/) is another flavor of the same thing.
 
-For both of these, you'll give it the m3u link[s] from your provider[s], rename and sort the channels how you like, match channels, then enter the new M3U and EPG links provided by those websites into telly.  Chances are you won't do any filtering in telly, then.  As your IPTV provider adds and removes channels, you'll need to visit those sites to keep them current.
+For any of these, you'll give it the m3u link[s] from your provider[s], rename and sort the channels how you like, match channels, then enter the new M3U and EPG links provided by those websites into telly.  Chances are you won't do any filtering in telly, then.  As your IPTV provider adds and removes channels, you'll need to visit those sites to keep them current.
 
-There are a variety of other commercial sources for this service.
+There are a variety of other commercial and free sources for this service.
 
 ### Plex itself
 
