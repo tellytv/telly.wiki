@@ -36,8 +36,6 @@ That's fine.  Telly can decompress it.
 
 ### Third-party commercial source
 
-[http://m3u4u.com/](http://m3u4u.com/) is a website that sells improved EPG along with the ability to edit your m3u file.  It's a dozen or two dollars per year, depending on how many channels you need to support.
-
 [iptv-epg.com](https://www.iptv-epg.com/) is a website that sells improved EPG along with the ability to edit your m3u file.  It's a dozen or two dollars per year, depending on how many channels you need to support.
 
 [https://xtream-editor.com/](https://xtream-editor.com/) is another flavor of the same thing.
