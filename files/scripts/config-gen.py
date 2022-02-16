@@ -46,10 +46,13 @@ def is_url(url):
 
 def test_url(url):
     try:
+        print("I'm going to try to load that.")
         request = req.Request(url)
         response = req.urlopen(request)
+        print("Success!")
         return True
-    except:
+    except Exception as ex:
+        print(f"Issue while loading: {ex}")
         return False
 
 def get_ip():
@@ -138,7 +141,7 @@ while True:
         source_vars['source-m3u'] = m3u_url
         break
     else:
-        print("Error! That's not a URL. Try again.")
+        print("Error! Something's not right with that URL. Try again.")
 
 while True:
     epg_url = input("IPTV Provider EPG URL or path: " )
@@ -147,7 +150,7 @@ while True:
         source_vars['source-epg'] = epg_url
         break
     else:
-        print("Error! That's not a URL. Try again.")
+        print("Error! Something's not right with that URL. Try again.")
 
 while True:
     try:
@@ -252,7 +255,7 @@ def getDiscoveryTemplate():
   Device-Model-Number = \"{disc-device-model-number}\" \n\
   SSDP = {disc-ssdp} \n\
  \n";
- 
+
 def getIPTVTemplate():
   return " \
 [IPTV] \n\
@@ -310,7 +313,7 @@ f.close()
 
 print("= Config file contents [telly.config.toml in this directory] ===========================")
 f = open(config_file_name, "r")
-print(f.read()) 
+print(f.read())
 print("========================================================================================")
 
 print("All done.")
