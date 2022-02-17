@@ -47,7 +47,7 @@ def is_url(url):
 def test_url(url):
     try:
         print("I'm going to try to load that.")
-        request = req.Request(url)
+        request = req.Request(url, headers={'User-Agent': 'curl/7.64.1'})
         response = req.urlopen(request)
         print("Success!")
         return True
